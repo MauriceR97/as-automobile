@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Termin buchen</title>
+<style>
+  :root { --haupt:#0f172a; --akz:#b4642d; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { min-height:100vh; background:#f4f5f7; font-family:system-ui,-apple-system,"Segoe UI",sans-serif; color:#0f172a; padding:16px 16px 40px; }
+  .wrap { max-width:520px; margin:0 auto; }
+  .logo { display:flex; align-items:center; justify-content:center; padding:6px 0 16px; font-weight:800; font-size:18px; color:var(--haupt); }
+  .logo img { max-height:44px; max-width:200px; object-fit:contain; }
+  .card { background:#fff; border-radius:16px; border:1px solid #e6e9ef; padding:18px; margin-bottom:12px; }
+  .fz { text-align:center; padding:14px 18px; }
+  .fz img.bild { max-height:130px; max-width:90%; object-fit:contain; filter:drop-shadow(0 12px 16px rgba(15,23,42,.18)); }
+  .fz .name { display:flex; align-items:center; justify-content:center; gap:8px; margin-top:6px; font-size:18px; font-weight:800; }
+  .fz .name img { height:18px; object-fit:contain; }
+  .steps { display:flex; align-items:center; gap:6px; margin:2px 0 14px; font-size:11.5px; font-weight:700; color:#94a3b8; }
+  .steps .st { display:flex; align-items:center; gap:5px; }
+  .steps .n { width:18px; height:18px; border-radius:50%; display:inline-flex; align-items:center; justify-content:center; font-size:10px; background:#e2e8f0; color:#64748b; }
+  .steps .st.akt { color:var(--haupt); } .steps .st.akt .n { background:var(--haupt); color:#fff; }
+  .steps .st.done { color:#16a34a; } .steps .st.done .n { background:#16a34a; color:#fff; }
+  .steps .line { flex:1; height:1px; background:#e2e8f0; }
+  h1 { font-size:17px; font-weight:800; margin-bottom:4px; }
+  .sub { font-size:14px; color:#475569; margin-bottom:14px; line-height:1.5; }
+  .btn { display:inline-flex; align-items:center; justify-content:center; gap:8px; border:none; border-radius:10px; padding:13px 18px; font-size:15px; font-weight:700; cursor:pointer; transition:all .15s; width:100%; font-family:inherit; text-decoration:none; }
+  .btn:disabled { opacity:.5; cursor:not-allowed; }
+  .btn.akz { background:var(--akz); color:#fff; } .btn.haupt { background:var(--haupt); color:#fff; } .btn.grau { background:#f1f5f9; color:#334155; width:auto; padding:13px 14px; }
+  .arten { display:grid; gap:10px; }
+  .art { text-align:left; border:2px solid #e2e8f0; background:#fff; border-radius:12px; padding:14px 16px; cursor:pointer; font-family:inherit; display:flex; align-items:center; gap:10px; }
+  .art.a { border-color:var(--akz); background:color-mix(in srgb,var(--akz) 7%,#fff); }
+  .art .ic { width:36px; height:36px; border-radius:10px; background:#f1f5f9; color:var(--haupt); display:inline-flex; align-items:center; justify-content:center; flex-shrink:0; }
+  .art.a .ic { background:var(--akz); color:#fff; }
+  .art .t { font-size:15px; font-weight:800; } .art .d { font-size:12.5px; color:#64748b; }
+  .days { display:flex; gap:8px; overflow-x:auto; padding:0 4px 8px; margin:0 -4px; -webkit-overflow-scrolling:touch; }
+  .day { flex:0 0 auto; border:1.5px solid #e2e8f0; background:#fff; border-radius:12px; padding:10px 0; width:64px; text-align:center; cursor:pointer; font-family:inherit; }
+  .day .wd { font-size:11px; font-weight:700; opacity:.8; } .day .dm { font-size:15px; font-weight:800; }
+  .day.a { background:var(--haupt); border-color:var(--haupt); color:#fff; }
+  .slots { display:grid; grid-template-columns:repeat(auto-fill,minmax(84px,1fr)); gap:8px; margin-top:12px; }
+  .slot { border:1.5px solid #e2e8f0; background:#fff; border-radius:10px; padding:11px 6px; font-size:14px; font-weight:700; cursor:pointer; text-align:center; font-family:inherit; }
+  .slot:hover { border-color:var(--akz); } .slot.a { background:var(--akz); border-color:var(--akz); color:#fff; }
+  .row { display:flex; gap:8px; margin-top:16px; }
+  .box { padding:14px; border-radius:12px; background:#f8fafc; border:1px solid #e6e9ef; font-size:14px; line-height:1.7; }
+  .box div { display:flex; gap:10px; align-items:flex-start; } .box svg { color:var(--akz); flex-shrink:0; margin-top:4px; }
+  .warn { font-size:13px; color:#92400e; background:#fffbeb; border:1px solid #fde68a; border-radius:10px; padding:9px 12px; margin-top:12px; }
+  label.fl { font-size:12.5px; font-weight:700; color:#475569; display:block; margin-bottom:4px; margin-top:12px; }
+  .in { width:100%; border:1.5px solid #e2e8f0; border-radius:10px; padding:11px 12px; font-size:15px; font-family:inherit; } .in:focus { outline:none; border-color:var(--akz); }
+  .fine { font-size:11px; color:#94a3b8; margin-top:10px; line-height:1.5; }
+  .muted { font-size:13.5px; color:#64748b; }
+  .ok { width:64px; height:64px; border-radius:50%; background:#16a34a; color:#fff; display:flex; align-items:center; justify-content:center; margin:6px auto 12px; animation:pop .5s ease; }
+  @keyframes pop { 0%{transform:scale(.6);opacity:0} 70%{transform:scale(1.1)} 100%{transform:scale(1);opacity:1} }
+  .foot { text-align:center; font-size:11px; color:#94a3b8; margin-top:20px; line-height:1.6; }
+  .center { text-align:center; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="logo" id="logo">Terminbuchung</div>
+  <div id="app"><div class="card center muted">Buchungsseite wird geladen …</div></div>
+  <div class="foot" id="foot"></div>
+</div>
+<script>
+// ── Konfiguration ─────────────────────────────────────────────────────────────
+// Produktiv-Projekt des TAKEOFF CRM. Der Token aus dem Link (?t=…) ist die einzige Autorisierung;
+// Branding, Fahrzeug und freie Zeiten liefert die Edge Function termin-buchung.
+const SB_URL = "https://yfyhfbusjlvnpkkyisqm.supabase.co";
+const FN = SB_URL + "/functions/v1/termin-buchung";
+const token = new URLSearchParams(location.search).get("t") || "";
+const ART_LABEL = { probefahrt: "Probefahrt", beratung: "Beratungstermin" };
+const ICO = {
+  check: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>',
+  checkBig: '<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>',
+  cal: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v4M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></svg>',
+  user: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>',
+  pin: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>',
+  zap: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></svg>',
+  phone: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>',
+  clock: '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>',
+  warn: '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4M12 17h.01"/></svg>',
+  left: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>',
+  right: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>',
+};
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const WD = ["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"];
+const tagLabel = (t) => { const d = new Date(t + "T12:00:00"); return { wd: WD[d.getDay()], dm: `${String(d.getDate()).padStart(2, "0")}.${String(d.getMonth() + 1).padStart(2, "0")}.` }; };
+const fmtD = (d) => d.toLocaleDateString("de-DE", { day: "2-digit", month: "2-digit", year: "numeric", timeZone: "Europe/Berlin" });
+const fmtT = (d) => d.toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit", timeZone: "Europe/Berlin" });
+
+const S = { info: null, art: "", tage: null, tag: "", slots: null, slot: null, schritt: 1, busy: false, ergebnis: null, fehler: "", telefon: "", hinweis: "" };
+const app = document.getElementById("app");
+const api = (action, params = {}) => FN + `?action=${action}&t=${encodeURIComponent(token)}` + Object.entries(params).map(([k, v]) => `&${k}=${encodeURIComponent(v)}`).join("");
+
+function render() {
+  const info = S.info, fz = info?.fahrzeug || {};
+  const fzName = [fz.marke, fz.modell, fz.variante].filter(Boolean).join(" ");
+  const haus = info?.haus || {};
+  document.getElementById("logo").innerHTML = haus.logo_url ? `<img src="${esc(haus.logo_url)}" alt="${esc(haus.name)}">` : esc(haus.name || "Terminbuchung");
+  document.getElementById("foot").textContent = [haus.name, haus.adresse, haus.telefon].filter(Boolean).join(" · ");
+  if (info?.branding) { document.documentElement.style.setProperty("--haupt", info.branding.hauptfarbe || "#0f172a"); document.documentElement.style.setProperty("--akz", info.branding.akzentfarbe || "#b4642d"); if (info.branding.schrift) document.body.style.fontFamily = info.branding.schrift; }
+  const telBtn = haus.telefon ? `<a class="btn haupt" style="margin-top:16px" href="tel:${esc(haus.telefon.replace(/\s/g, ""))}">${ICO.phone} ${esc(haus.telefon)}</a>` : "";
+  const fzBlock = (fzName || fz.bild_url) ? `<div class="card fz" style="background:linear-gradient(180deg, color-mix(in srgb, ${esc(fz.farbe || "#0f172a")} 8%, #fff) 0%, #fff 100%)">${fz.bild_url ? `<img class="bild" src="${esc(fz.bild_url)}" alt="${esc(fzName)}">` : ""}<div class="name">${fz.logo_url ? `<img src="${esc(fz.logo_url)}" alt="${esc(fz.marke)}">` : ""}<span>${esc(fzName)}</span></div></div>` : "";
+
+  if (S.fehler) { app.innerHTML = `<div class="card center"><div style="color:#d97706;margin:4px auto 10px">${ICO.warn}</div><div style="font-size:15px;font-weight:700;margin-bottom:6px">Das hat leider nicht geklappt</div><div class="sub" style="margin:0">${esc(S.fehler)}</div>${telBtn}</div>`; return; }
+  if (!info) { app.innerHTML = `<div class="card center muted">Buchungsseite wird geladen …</div>`; return; }
+
+  if (S.ergebnis) {
+    const e = S.ergebnis;
+    app.innerHTML = `<div class="card center"><div class="ok">${ICO.checkBig}</div><div style="font-size:20px;font-weight:800">Ihr Termin ist gebucht</div><div style="font-size:15px;color:#475569;margin-top:4px">${esc(e.label)}${fzName ? " · " + esc(fzName) : ""}</div>
+      <div class="box" style="text-align:left;margin:16px 0"><div>${ICO.cal}<span><strong>${esc(e.datum)}</strong> um <strong>${esc(e.uhrzeit)} Uhr</strong></span></div><div>${ICO.user}<span>Ihr Ansprechpartner: ${esc(e.verkaufer)}</span></div>${e.haus?.adresse ? `<div>${ICO.pin}<span>${esc(e.haus.name)}<br>${esc(e.haus.adresse)}</span></div>` : ""}</div>
+      ${e.hinweis ? `<div class="warn" style="text-align:left;margin-top:0">${esc(e.hinweis)}</div>` : ""}
+      <div class="muted" style="margin-top:12px">${e.bestaetigung?.length ? "Eine Bestätigung haben wir Ihnen per " + esc(e.bestaetigung.join(" und ")) + " geschickt." : "Sie erhalten in Kürze eine Bestätigung von uns."}</div>
+      <button class="btn haupt" style="margin-top:16px" id="ics">${ICO.cal} In meinen Kalender eintragen</button></div>`;
+    document.getElementById("ics").onclick = icsDownload; return;
+  }
+
+  if (info.status !== "offen") {
+    const g = info.gebucht, gd = g?.start ? new Date(g.start) : null;
+    const steht = info.status === "gebucht" || (gd && info.status !== "abgelaufen");
+    app.innerHTML = fzBlock + `<div class="card center">${steht
+      ? `<div class="ok" style="width:54px;height:54px;animation:none">${ICO.checkBig}</div><div style="font-size:17px;font-weight:800">Ihr Termin steht bereits</div>${gd ? `<div style="font-size:15px;color:#475569;margin-top:6px">${esc(ART_LABEL[g.art] || "Termin")} am <strong>${fmtD(gd)}</strong> um <strong>${fmtT(gd)} Uhr</strong></div>` : ""}<div class="muted" style="margin-top:10px">Möchten Sie den Termin ändern? Rufen Sie uns gerne an.</div>`
+      : `<div style="color:#94a3b8;margin:4px auto 10px">${ICO.clock}</div><div style="font-size:16px;font-weight:800">${info.status === "abgelaufen" ? "Dieser Buchungslink ist abgelaufen" : "Die Online-Buchung ist derzeit nicht verfügbar"}</div><div class="sub" style="margin:6px 0 0">Wir vereinbaren Ihren Termin gerne persönlich.</div>`}${telBtn}</div>`;
+    return;
+  }
+
+  const steps = ["Terminart", "Datum &amp; Uhrzeit", "Bestätigen"].map((l, i) => `<span class="st ${S.schritt === i + 1 ? "akt" : S.schritt > i + 1 ? "done" : ""}"><span class="n">${S.schritt > i + 1 ? ICO.check.replace('width="16" height="16"', 'width="11" height="11"') : i + 1}</span>${l}</span>${i < 2 ? '<span class="line"></span>' : ""}`).join("");
+  const artCfg = (info.terminarten || []).find(a => a.key === S.art);
+  let body = "";
+  if (S.schritt === 1) {
+    const k = info.kunde || {};
+    body = `<h1>Guten Tag${k.nachname ? ", " + esc((k.anrede ? k.anrede + " " : "") + k.nachname) : ""}</h1><div class="sub">Wählen Sie, wie wir Sie kennenlernen dürfen – Sie bekommen sofort eine Bestätigung.</div>
+      <div class="arten">${(info.terminarten || []).map(a => `<button class="art ${S.art === a.key ? "a" : ""}" data-art="${esc(a.key)}"><span class="ic">${a.key === "probefahrt" ? ICO.zap : ICO.user}</span><span><div class="t">${esc(a.label)}</div><div class="d">ca. ${esc(a.dauer_min)} Minuten${a.hinweis ? " · " + esc(a.hinweis) : ""}</div></span></button>`).join("")}</div>
+      <button class="btn akz" style="margin-top:16px" id="next1" ${S.art ? "" : "disabled"}>Weiter ${ICO.right}</button>`;
+  } else if (S.schritt === 2) {
+    let inner = "";
+    if (S.tage === null) inner = `<div class="muted">Freie Termine werden geladen …</div>`;
+    else if (!S.tage.length) inner = `<div class="box">In den nächsten ${esc(info.horizont_tage)} Tagen ist online leider nichts frei. Rufen Sie uns gerne an${haus.telefon ? ": " + esc(haus.telefon) : "."}</div>`;
+    else {
+      inner = `<div class="days">${S.tage.map(t => { const l = tagLabel(t.tag); return `<button class="day ${S.tag === t.tag ? "a" : ""}" data-tag="${t.tag}"><div class="wd">${l.wd}</div><div class="dm">${l.dm}</div></button>`; }).join("")}</div>`;
+      if (S.tag) inner += S.slots === null ? `<div class="muted" style="margin-top:10px">Uhrzeiten werden geladen …</div>` : !S.slots.length ? `<div class="muted" style="margin-top:10px">An diesem Tag ist nichts mehr frei – bitte einen anderen Tag wählen.</div>` : `<div class="slots">${S.slots.map(s => `<button class="slot ${S.slot?.start === s.start ? "a" : ""}" data-start="${esc(s.start)}">${esc(s.label)}</button>`).join("")}</div>`;
+    }
+    body = `<h1 style="margin-bottom:10px">${esc(artCfg?.label || "")}: Wann passt es Ihnen?</h1>${inner}<div class="row"><button class="btn grau" id="back">${ICO.left}</button><button class="btn akz" id="next2" ${S.slot ? "" : "disabled"}>Weiter ${ICO.right}</button></div>`;
+  } else {
+    const s = S.slot;
+    body = `<h1 style="margin-bottom:10px">Bitte prüfen und bestätigen</h1>
+      <div class="box"><div>${ICO.zap.replace('width="18" height="18"', 'width="16" height="16"')}<span><strong>${esc(artCfg?.label || "")}</strong>${fzName ? " · " + esc(fzName) : ""}</span></div><div>${ICO.cal}<span>${tagLabel(S.tag).wd}, ${fmtD(new Date(s.start))} um <strong>&nbsp;${esc(s.label)} Uhr</strong></span></div>${haus.adresse ? `<div>${ICO.pin}<span>${esc(haus.name)}<br>${esc(haus.adresse)}</span></div>` : ""}</div>
+      ${!info.kunde?.telefon_vorhanden ? `<label class="fl">Ihre Telefonnummer (für Rückfragen)</label><input class="in" id="tel" inputmode="tel" placeholder="+49 …" value="${esc(S.telefon)}">` : ""}
+      <label class="fl">Möchten Sie uns noch etwas mitteilen? (optional)</label><textarea class="in" id="hin" rows="2" maxlength="300" placeholder="z. B. Wunschfarbe, Fragen zur Ausstattung …">${esc(S.hinweis)}</textarea>
+      ${artCfg?.hinweis ? `<div class="warn">${esc(artCfg.hinweis)}</div>` : ""}
+      <div class="row"><button class="btn grau" id="back" ${S.busy ? "disabled" : ""}>${ICO.left}</button><button class="btn akz" id="book" ${S.busy ? "disabled" : ""}>${S.busy ? "Wird gebucht …" : ICO.check + " Termin verbindlich buchen"}</button></div>
+      <div class="fine">Mit der Buchung verarbeiten wir Ihre Angaben zur Durchführung des Termins. Eine Absage oder Verschiebung ist jederzeit telefonisch möglich.</div>`;
+  }
+  app.innerHTML = fzBlock + `<div class="card"><div class="steps">${steps}</div>${body}</div>`;
+  // Ereignisse
+  app.querySelectorAll(".art").forEach(b => b.onclick = () => { S.art = b.dataset.art; render(); });
+  const n1 = document.getElementById("next1"); if (n1) n1.onclick = () => { S.schritt = 2; render(); ladeTage(); };
+  app.querySelectorAll(".day").forEach(b => b.onclick = () => { S.tag = b.dataset.tag; S.slots = null; S.slot = null; render(); ladeSlots(); });
+  app.querySelectorAll(".slot").forEach(b => b.onclick = () => { S.slot = S.slots.find(x => x.start === b.dataset.start); render(); });
+  const n2 = document.getElementById("next2"); if (n2) n2.onclick = () => { S.schritt = 3; render(); };
+  const bk = document.getElementById("back"); if (bk) bk.onclick = () => { S.schritt = Math.max(1, S.schritt - 1); render(); };
+  const tel = document.getElementById("tel"); if (tel) tel.oninput = e => { S.telefon = e.target.value; };
+  const hin = document.getElementById("hin"); if (hin) hin.oninput = e => { S.hinweis = e.target.value; };
+  const book = document.getElementById("book"); if (book) book.onclick = buchen;
+}
+
+async function ladeInfo() {
+  if (!/^[a-f0-9]{32,128}$/i.test(token)) { S.fehler = "Dieser Link ist ungültig."; render(); return; }
+  try {
+    const r = await fetch(api("info")); const d = await r.json().catch(() => ({}));
+    if (!r.ok) { S.fehler = d.error === "rate_limited" ? "Zu viele Aufrufe – bitte in einer Stunde erneut versuchen." : "Dieser Link ist ungültig."; render(); return; }
+    S.info = d; if (d.terminarten?.length === 1) S.art = d.terminarten[0].key; render();
+  } catch (e) { console.error("info:", e); S.fehler = "Die Buchungsseite ist gerade nicht erreichbar. Bitte später erneut versuchen."; render(); }
+}
+async function ladeTage() {
+  S.tage = null; S.tag = ""; S.slots = null; S.slot = null; render();
+  try {
+    const r = await fetch(api("tage", { art: S.art })); const d = await r.json().catch(() => ({}));
+    if (!r.ok && d.error !== "no_sellers") { S.fehler = "Freie Termine konnten nicht geladen werden."; render(); return; }
+    S.tage = d.tage || []; render();
+  } catch (e) { console.error("tage:", e); S.fehler = "Freie Termine konnten nicht geladen werden."; render(); }
+}
+async function ladeSlots() {
+  try { const r = await fetch(api("slots", { art: S.art, tag: S.tag })); const d = await r.json().catch(() => ({})); S.slots = r.ok ? (d.slots || []) : []; }
+  catch (e) { console.error("slots:", e); S.slots = []; }
+  render();
+}
+async function buchen() {
+  if (!S.slot || S.busy) return;
+  S.busy = true; render();
+  try {
+    const r = await fetch(api("buchen", { art: S.art }), { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ art: S.art, start: S.slot.start, telefon: S.telefon.trim(), hinweis: S.hinweis.trim() }) });
+    const d = await r.json().catch(() => ({}));
+    if (!r.ok) {
+      if (d.error === "slot_taken") { S.busy = false; S.slot = null; S.schritt = 2; S.slots = null; render(); await ladeSlots(); alert("Dieser Termin wurde gerade vergeben – bitte wählen Sie eine andere Uhrzeit."); return; }
+      if (d.error === "already_booked") { S.info.status = "gebucht"; S.info.gebucht = d.gebucht; S.busy = false; render(); return; }
+      S.fehler = d.error === "expired" ? "Dieser Buchungslink ist abgelaufen – bitte rufen Sie uns an." : "Die Buchung konnte nicht gespeichert werden. Bitte versuchen Sie es erneut oder rufen Sie uns an.";
+      S.busy = false; render(); return;
+    }
+    S.ergebnis = d; S.busy = false; render();
+  } catch (e) { console.error("buchen:", e); S.fehler = "Die Buchung konnte nicht gespeichert werden. Bitte versuchen Sie es erneut oder rufen Sie uns an."; S.busy = false; render(); }
+}
+function icsDownload() {
+  const e = S.ergebnis; if (!e) return;
+  const s = new Date(e.start); const dauer = (S.info?.terminarten || []).find(a => a.key === S.art)?.dauer_min || 60; const en = new Date(s.getTime() + dauer * 60000);
+  const f = (d) => d.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}Z$/, "Z");
+  const fz = S.info?.fahrzeug || {};
+  const ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//TAKEOFF CRM//Terminbuchung//DE", "BEGIN:VEVENT", `UID:${token.slice(0, 16)}@takeoff-crm.de`, `DTSTAMP:${f(new Date())}`, `DTSTART:${f(s)}`, `DTEND:${f(en)}`, `SUMMARY:${e.label} ${[fz.marke, fz.modell].filter(Boolean).join(" ")} – ${e.haus?.name || ""}`, `LOCATION:${(e.haus?.adresse || "").replace(/,/g, "\\,")}`, `DESCRIPTION:${(e.hinweis || "").replace(/,/g, "\\,")}`, "END:VEVENT", "END:VCALENDAR"].join("\r\n");
+  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([ics], { type: "text/calendar" })); a.download = "termin.ics"; a.click();
+}
+render(); ladeInfo();
+</script>
+</body>
+</html>
