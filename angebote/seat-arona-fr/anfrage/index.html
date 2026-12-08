@@ -148,7 +148,8 @@ select.sk-field { -webkit-appearance:none; appearance:none; background:#fff url(
         <!-- Angebotsanfrage (einstufig) -->
         <sc-if value="{{ step4 }}" hint-placeholder-val="{{ true }}">
         <div>
-          <h1 style="margin:0 0 6px; font-size:clamp(22px,4vw,28px); font-weight:800; letter-spacing:-.02em;">Jetzt Angebot sichern</h1>
+          <div style="display:inline-flex; align-items:center; gap:8px; background:#FFD500; color:#111; border-radius:999px; padding:6px 12px; font-size:12px; font-weight:800; letter-spacing:.08em; text-transform:uppercase; margin:0 0 10px;"><i class="fa-solid fa-bolt"></i> Benefit-Aktion · Lieferzeit nur 6 Monate</div>
+          <h1 style="margin:0 0 6px; font-size:clamp(22px,4vw,28px); font-weight:800; letter-spacing:-.02em;">Jetzt Angebot anfragen</h1>
           <p style="margin:0 0 20px; font-size:15px; color:#5B6863;">Hinterlassen Sie Ihre Daten — Sie erhalten Ihr unverbindliches Leasing-Angebot kurzfristig von uns.</p>
 
           <div style="margin-bottom:18px;">
@@ -169,12 +170,8 @@ select.sk-field { -webkit-appearance:none; appearance:none; background:#fff url(
           </div>
           <div class="sk-grid2" style="margin-bottom:14px;">
             <div>
-              <span class="sk-label">Laufzeit *</span>
-              <select value="{{ laufzeit }}" onChange="{{ onLaufzeit }}" class="sk-field">
-                <option value="24">24 Monate</option>
-                <option value="36">36 Monate</option>
-                <option value="48">48 Monate</option>
-              </select>
+              <span class="sk-label">Sonderzahlung *</span>
+              <select value="{{ anzahlung }}" onChange="{{ onAnz }}" class="sk-field"><option value="1990">1.990 €</option><option value="990">990 €</option><option value="0">0 €</option></select>
             </div>
             <div>
               <span class="sk-label">Fahrleistung pro Jahr *</span>
@@ -186,6 +183,21 @@ select.sk-field { -webkit-appearance:none; appearance:none; background:#fff url(
               </select>
             </div>
           </div>
+          <div style="margin-bottom:14px;">
+            <span class="sk-label">Fahrzeug *</span>
+            <div class="sk-seg">
+              <button type="button" onClick="{{ setKonfAktion }}" class="sk-segbtn {{ konfAktionCls }}">Aktionsmodell wie abgebildet</button>
+              <button type="button" onClick="{{ setKonfWunsch }}" class="sk-segbtn {{ konfWunschCls }}">Eigene Wunschkonfiguration</button>
+            </div>
+            <sc-if value="{{ konfWunsch }}" hint-placeholder-val="{{ false }}">
+              <div style="margin-top:10px;">
+                <span class="sk-label">Ihre Wünsche (Farbe, Ausstattung, Motor)</span>
+                <textarea value="{{ konfText }}" onChange="{{ onKonfText }}" rows="2" class="sk-field" style="resize:vertical; min-height:64px;" placeholder="z. B. andere Farbe, größere Felgen, Winterpaket, Automatik …"></textarea>
+                <div style="margin-top:6px; font-size:12px; color:#6B6B6B;">Wir rechnen Ihre Wunschkonfiguration zum Aktionsvorteil – die Rate kann abweichen.</div>
+              </div>
+            </sc-if>
+          </div>
+
           <div style="margin-bottom:14px;">
             <span class="sk-label">Konfigurations-Code (optional)</span>
             <input value="{{ configCode }}" onChange="{{ onConfigCode }}" placeholder="z. B. SC22RL2Y" class="sk-field" style="letter-spacing:.06em;" />
@@ -205,7 +217,7 @@ select.sk-field { -webkit-appearance:none; appearance:none; background:#fff url(
           <div style="margin-bottom:10px;"></div>
 
           <div style="display:flex; gap:12px;">
-            <button type="submit" class="sk-primary"><i class="fa-solid fa-paper-plane"></i> Jetzt Angebot sichern</button>
+            <button type="submit" class="sk-primary"><i class="fa-solid fa-paper-plane"></i> Jetzt Angebot anfragen</button>
           </div>
         </div>
         </sc-if>
@@ -227,13 +239,14 @@ select.sk-field { -webkit-appearance:none; appearance:none; background:#fff url(
           <div style="display:flex; justify-content:space-between; gap:10px;"><span style="color:#6B776F;">{{ anzLabel }}</span><strong>{{ anzahlungFmt }} €</strong></div>
           <div style="display:flex; justify-content:space-between; gap:10px;"><span style="color:#6B776F;">Laufzeit</span><strong>{{ laufzeit }} Monate</strong></div>
           <div style="display:flex; justify-content:space-between; gap:10px;"><span style="color:#6B776F;">Fahrleistung</span><strong>{{ kmFmt }} km/Jahr</strong></div>
+          <div style="display:flex; justify-content:space-between; gap:10px;"><span style="color:#6B776F;">Überführung</span><strong>1.190 € <s style="font-weight:600; color:#8A968F;">1.730 €</s></strong></div>
         </div>
         <div style="margin-top:16px; padding-top:16px; border-top:1px solid #E7ECE9; display:flex; align-items:baseline; justify-content:space-between;">
           <span style="font-size:13px; color:#6B776F;">{{ rateLabel }}</span>
           <span style="font-size:26px; white-space:nowrap; font-weight:800; color:var(--sk-green); letter-spacing:-.02em;">{{ rateFmt }}{{ rateEur }}</span>
         </div>
           <div data-ueberf="1" style="margin-top:6px; font-size:12px; color:#5B5B5B; display:flex; justify-content:space-between; gap:8px;"><span>zzgl. Überführung</span><span style="font-weight:800; color:#0D0D0D;">990&nbsp;€</span></div>
-        <div style="margin-top:8px; font-size:12px; color:#C2410C; font-weight:700;"><i class="fa-solid fa-hourglass-half"></i> Begrenztes Angebot · nur bis 31.10.2026</div>
+        <div style="margin-top:8px; font-size:12px; color:#C2410C; font-weight:700;"><i class="fa-solid fa-hourglass-half"></i> Benefit-Aktion · nur bis 17.12.2026</div>
         <div style="margin-top:16px; padding-top:16px; border-top:1px solid #E7ECE9; display:flex; align-items:center; gap:12px;">
           <div style="width:44px; height:44px; border-radius:999px; overflow:hidden; flex:none;"><img src="../img/martin-braunheim.jpeg" alt="Martin Braunheim" style="width:100%; height:100%; object-fit:cover; display:block;" /></div>
           <div style="font-size:13px; line-height:1.4;"><strong>Martin Braunheim</strong><br><span style="color:#6B776F;">Ihr SEAT Berater</span></div>
@@ -260,14 +273,15 @@ class Component extends DCLogic {
     };
     this.state = {
       mode: q('mode', 'leasing'),
-      anzahlung: Number(q('anzahlung', 2500)) || 0,
-      laufzeit: Number(q('laufzeit', 24)) || 24,
+      anzahlung: Number(q('anzahlung', 1990)) || 0,
+      laufzeit: 24,
       km: Number(q('km', 10000)) || 10000,
       color: q('color', 'Fiord Blau'),
       configCode: '',
       kundentyp: 'privat',
       probefahrt: 'nein',
       vorname: '', nachname: '', phone: '', email: '', message: '', consent: false,
+      konfig: 'aktion', konfText: '', einkommen: q('einkommen', 'bis45'), kinder: q('kinder', '0'), calcTouched: !!q('einkommen', ''), calcOpen: !!q('einkommen', ''),
       formStep: 4,
       terminDatum: '', terminUhrzeit: '', terminMissing: false,
       consentMissing: false,
@@ -311,16 +325,23 @@ class Component extends DCLogic {
     return '';
   }
 
+  extraVals() {
+    const s = this.state;
+    const base = { konfWunsch: s.konfig === 'wunsch', konfAktionCls: s.konfig === 'aktion' ? 'on' : '', konfWunschCls: s.konfig === 'wunsch' ? 'on' : '',
+      setKonfAktion: () => this.setState({ konfig: 'aktion' }), setKonfWunsch: () => this.setState({ konfig: 'wunsch' }), konfText: s.konfText, onKonfText: (e) => this.setState({ konfText: e.target.value }) };
+    return base;
+  }
   fmt(n) { return Math.round(n).toLocaleString('de-DE'); }
 
   computeRate() {
     const s = this.state;
-    return 99;
+    const anzSteps = Math.max(0, Math.round((1990 - Number(s.anzahlung)) / 1000));
+    const kmSteps = Math.max(0, Math.round((Number(s.km) - 10000) / 5000));
+    return 99 + anzSteps * 20 + kmSteps * 25;
   }
 
   rateDeviates() {
-    const s = this.state;
-    return Number(s.laufzeit) !== 24 || Number(s.km) !== 10000;
+    return false;
   }
 
   colorImg() {
@@ -452,7 +473,7 @@ class Component extends DCLogic {
       erwerbsart: modeLabel, kundentyp: s.kundentyp,
       sonderzahlung: String(s.anzahlung), laufzeit_monate: String(s.laufzeit),
       fahrleistung_km: String(s.km), wunschfarbe: s.color,
-      konfigurationscode: s.configCode, berechnete_rate: String(rate), waehrung: 'EUR',
+      konfigurationscode: s.configCode, konfiguration: (s.konfig === 'wunsch' ? 'Wunschkonfiguration' : 'Aktionsmodell wie abgebildet'), konfiguration_wuensche: s.konfText, berechnete_rate: String(rate), waehrung: 'EUR',
       vorname: s.vorname, nachname: s.nachname, telefon: s.phone, email: s.email,
       anliegen: anliegen, probefahrt: probefahrtLabel, nachricht: s.message, einwilligung: s.consent ? 'ja' : 'nein',
       termin: terminText, termin_datum: (probe ? s.terminDatum : ''), termin_uhrzeit: (probe ? s.terminUhrzeit : ''), termin_dauer_min: '45',
@@ -472,13 +493,24 @@ class Component extends DCLogic {
       window.location.href = '../danke/?' + p.toString();
     };
 
+    let done = false; const go = () => { if (!done) { done = true; goDanke(); } };
+    setTimeout(go, 3000);
+    const jobs = [];
     try {
-      fetch('https://hooks.zapier.com/hooks/catch/18583379/4uri1g8/', {
+      jobs.push(fetch('https://hooks.zapier.com/hooks/catch/18583379/4uri1g8/', {
         method: 'POST',
         headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
         body: lead.toString(), keepalive: true,
-      }).then(goDanke).catch(goDanke);
-    } catch (err) { goDanke(); }
+      }));
+    } catch (err) {}
+    try {
+      jobs.push(fetch('https://yfyhfbusjlvnpkkyisqm.supabase.co/functions/v1/webhook-lead-intake', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'x-api-key': 'tk_1db4fbec033dc5758fce5f7c7f6d658df26313dc195d0ddd' },
+        body: JSON.stringify(Object.fromEntries(lead.entries())), keepalive: true,
+      }));
+    } catch (err) {}
+    Promise.allSettled(jobs).then(go);
   }
 
   renderVals() {
@@ -564,6 +596,7 @@ class Component extends DCLogic {
       onNext: () => this.next(),
       onBack: () => this.back(),
       onSubmit: (e) => this.submit(e),
+      ...this.extraVals(),
     });
   }
 }
