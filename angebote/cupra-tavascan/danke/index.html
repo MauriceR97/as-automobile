@@ -19,9 +19,12 @@
   gtag('js', new Date());
   gtag('config', 'GT-5TJNN3H3');
 </script>
-<!-- Google Ads: Conversion-Labels für den Tavascan (Anruf + Lead) hier ergänzen -->
+<!-- Google Ads: Conversions CUPRA Tavascan (Lead auf der Danke-Seite, Anruf bei Klick auf Telefonnummer). Labels: AS_ADS unten eintragen -->
 <script data-cookieconsent="ignore">
 gtag('config','AW-18215594977');
+var AS_ADS={lead:'AW-18215594977/86JeCKPksa8dEOHX7-1D',call:'',name:'CUPRA Tavascan'};
+document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&e.target.closest('a[href^="tel:"]');if(!a)return;if(AS_ADS.call){gtag('event','conversion',{'send_to':AS_ADS.call,'value':1.0,'currency':'EUR','transport_type':'beacon'});}gtag('event','phone_call_click',{vehicle:AS_ADS.name,transport_type:'beacon'});},true);
+(function(){try{var q=new URLSearchParams(location.search);var eid=q.get('eid')||'';var rate=Number(q.get('rate'))||0;var k='gads_lead_'+(eid||location.pathname);if(sessionStorage.getItem(k))return;gtag('event','generate_lead',{currency:'EUR',value:rate,transaction_id:eid,vehicle:AS_ADS.name});if(AS_ADS.lead){gtag('event','conversion',{'send_to':AS_ADS.lead,'value':rate,'currency':'EUR','transaction_id':eid});}sessionStorage.setItem(k,'1');}catch(e){}})();
 </script>
 <!-- Attribution: UTM / Klick-IDs erfassen und über die Sub-Seiten hinweg speichern -->
 <script>
