@@ -216,7 +216,7 @@ select.sk-field { -webkit-appearance:none; appearance:none; background:#fff url(
     <!-- Zusammenfassung / Fahrzeug -->
     <aside class="sk-aside-top" style="background:#fff; border:1px solid #E7ECE9; border-radius:18px; overflow:hidden;">
       <div class="sk-asidemedia" style="position:relative; background:var(--sk-paper); display:grid; place-items:center;"><div style="position:absolute; top:12px; right:14px; transform:rotate(3deg); background:#FFD500; color:#111; border-radius:10px; padding:7px 11px; box-shadow:0 8px 20px rgba(0,0,0,0.25); text-align:center; line-height:1.15; z-index:2;"><div style="font-size:11px; font-weight:900; letter-spacing:.14em; text-transform:uppercase;">Benefit-Aktion</div><div style="font-size:11px; font-weight:700; margin-top:2px;">Lieferzeit nur 6 Monate</div></div>
-        <img src="{{ colorImg }}" alt="SEAT Ibiza FR" style="width:92%; height:92%; object-fit:contain;" />
+        <img src="{{ colorImg }}" alt="SEAT Ibiza FR" style="width:100%; height:100%; object-fit:cover;" />
       </div>
       <div style="padding:20px;">
         <div style="font-weight:800; font-size:18px; margin-bottom:2px;">SEAT Ibiza FR</div>
@@ -340,7 +340,7 @@ class Component extends DCLogic {
       'Phoenix-Orange': '../img/kamiq-orange.avif', 'Candy-Weiß': '../img/kamiq-candy-weiss.avif',
       'Moon-Weiß': '../img/kamiq-weiss.avif',
     };
-    return '../img/ibiza-front.avif';
+    return '../../seat-ibiza-style/img/ibiza-hafen.webp';
   }
 
   getCookie(name) {
