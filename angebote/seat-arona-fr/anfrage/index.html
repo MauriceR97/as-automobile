@@ -74,6 +74,8 @@ fbq('init','1422851823195089');fbq('track','PageView');
     .sk-asidemedia { aspect-ratio: auto; height: 140px; }
   }
   @media (max-width: 520px) { .sk-grid2 { grid-template-columns: 1fr; } }
+  .sk-fbar { display:none; position:fixed; left:0; right:0; bottom:0; z-index:60; background:#fff; border-top:1px solid #E8E8E8; padding:10px 14px; box-shadow:0 -6px 20px rgba(0,0,0,0.10); align-items:center; justify-content:space-between; gap:12px; }
+  @media (max-width:860px) { .sk-fbar { display:flex; } body { padding-bottom:86px; } #CookiebotWidget, #CybotCookiebotDialogBottomWidget { bottom:96px !important; } }
   .sk-field { width:100%; font-family:inherit; font-size:15px; padding:13px 14px; border:1px solid #D5DDD9; border-radius:9px; outline:none; background:#fff; color:var(--sk-ink); }
   .sk-yn { background:transparent !important; padding:0 !important; gap:12px !important; }
 .sk-yn .sk-segbtn { background:#fff; border:1.5px solid #D6D6D6; color:#0D0D0D; }
@@ -184,21 +186,6 @@ select.sk-field { -webkit-appearance:none; appearance:none; background:#fff url(
             </div>
           </div>
           <div style="margin-bottom:14px;">
-            <span class="sk-label">Fahrzeug *</span>
-            <div class="sk-seg">
-              <button type="button" onClick="{{ setKonfAktion }}" class="sk-segbtn {{ konfAktionCls }}">Aktionsmodell wie abgebildet</button>
-              <button type="button" onClick="{{ setKonfWunsch }}" class="sk-segbtn {{ konfWunschCls }}">Eigene Wunschkonfiguration</button>
-            </div>
-            <sc-if value="{{ konfWunsch }}" hint-placeholder-val="{{ false }}">
-              <div style="margin-top:10px;">
-                <span class="sk-label">Ihre Wünsche (Farbe, Ausstattung, Motor)</span>
-                <textarea value="{{ konfText }}" onChange="{{ onKonfText }}" rows="2" class="sk-field" style="resize:vertical; min-height:64px;" placeholder="z. B. andere Farbe, größere Felgen, Winterpaket, Automatik …"></textarea>
-                <div style="margin-top:6px; font-size:12px; color:#6B6B6B;">Wir rechnen Ihre Wunschkonfiguration zum Aktionsvorteil – die Rate kann abweichen.</div>
-              </div>
-            </sc-if>
-          </div>
-
-          <div style="margin-bottom:14px;">
             <span class="sk-label">Konfigurations-Code (optional)</span>
             <input value="{{ configCode }}" onChange="{{ onConfigCode }}" placeholder="z. B. SC22RL2Y" class="sk-field" style="letter-spacing:.06em;" />
           </div>
@@ -222,6 +209,7 @@ select.sk-field { -webkit-appearance:none; appearance:none; background:#fff url(
         </div>
         </sc-if>
 
+        <div class="sk-fbar"><div style="min-width:0; line-height:1.15;"><div style="font-size:11px; color:#6B6B6B; font-weight:600;">{{ rateLabel }}</div><div style="font-size:24px; font-weight:800; color:var(--sk-mint); letter-spacing:-.03em; white-space:nowrap;">{{ rateFmt }}{{ rateEur }}</div><div style="font-size:11px; color:#6B6B6B; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Sonderzahlung {{ anzahlungFmt }} €</div></div><button type="submit" class="sk-primary" style="width:auto; flex:none; padding:14px 18px; font-size:15px; box-shadow:none;">Jetzt Angebot anfragen</button></div>
       </form>
     </div>
 
@@ -473,7 +461,7 @@ class Component extends DCLogic {
       erwerbsart: modeLabel, kundentyp: s.kundentyp,
       sonderzahlung: String(s.anzahlung), laufzeit_monate: String(s.laufzeit),
       fahrleistung_km: String(s.km), wunschfarbe: s.color,
-      konfigurationscode: s.configCode, konfiguration: (s.konfig === 'wunsch' ? 'Wunschkonfiguration' : 'Aktionsmodell wie abgebildet'), konfiguration_wuensche: s.konfText, berechnete_rate: String(rate), waehrung: 'EUR',
+      konfigurationscode: s.configCode, konfiguration: (s.configCode ? 'Eigene Konfiguration (Code)' : 'Aktionsmodell'), berechnete_rate: String(rate), waehrung: 'EUR',
       vorname: s.vorname, nachname: s.nachname, telefon: s.phone, email: s.email,
       anliegen: anliegen, probefahrt: probefahrtLabel, nachricht: s.message, einwilligung: s.consent ? 'ja' : 'nein',
       termin: terminText, termin_datum: (probe ? s.terminDatum : ''), termin_uhrzeit: (probe ? s.terminUhrzeit : ''), termin_dauer_min: '45',

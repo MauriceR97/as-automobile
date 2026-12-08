@@ -89,6 +89,8 @@ fbq('init','1422851823195089');fbq('track','PageView');
     .sk-segbtn { padding:13px; font-size:15px; }
     .sk-primary { font-size:17px; padding:18px; }
   }
+  .sk-fbar { display:none; position:fixed; left:0; right:0; bottom:0; z-index:60; background:#fff; border-top:1px solid #E8E8E8; padding:10px 14px; box-shadow:0 -6px 20px rgba(0,0,0,0.10); align-items:center; justify-content:space-between; gap:12px; }
+  @media (max-width:860px) { .sk-fbar { display:flex; } body { padding-bottom:86px; } #CookiebotWidget, #CybotCookiebotDialogBottomWidget { bottom:96px !important; } }
   .sk-field { width:100%; font-family:inherit; font-size:16px; padding:13px 14px; border:1px solid #D6D6D6; border-radius:9px; outline:none; background:#fff; color:var(--sk-ink); }
   .sk-yn { background:transparent !important; padding:0 !important; gap:12px !important; }
 .sk-yn .sk-segbtn { background:#fff; border:1.5px solid #D6D6D6; color:#0D0D0D; }
@@ -195,8 +197,25 @@ select.sk-field { -webkit-appearance:none; appearance:none; background:#fff url(
             <div>
               <span class="sk-label">Sonderzahlung *</span>
               <select value="{{ anzahlung }}" onChange="{{ onAnz }}" class="sk-field"><option value="6000">6.000 €</option><option value="5500">5.500 €</option><option value="5000">5.000 €</option><option value="4500">4.500 €</option><option value="4000">4.000 €</option><option value="3500">3.500 €</option><option value="3000">3.000 €</option><option value="2000">2.000 €</option><option value="1000">1.000 €</option><option value="0">0 €</option></select>
-              <div style="margin-top:6px; font-size:12px; font-weight:800; color:#9F1E41;"><i class="fa-solid fa-hand-holding-dollar"></i> {{ eigenanteilNote }}</div>
-              <button type="button" onClick="{{ toggleCalc }}" style="margin-top:8px; background:none; border:0; padding:0; font:inherit; font-size:13px; font-weight:800; color:#0D0D0D; text-decoration:underline; cursor:pointer;">Sie kennen Ihre E-Auto-Prämie noch nicht? Jetzt ausrechnen</button>
+              <div style="margin-top:6px; font-size:12px; font-weight:800; color:#146B3A;">{{ eigenanteilNote }}</div>
+              <button type="button" onClick="{{ toggleCalc }}" style="margin-top:8px; width:100%; display:flex; align-items:center; gap:10px; text-align:left; background:#EDF8F1; border:1.5px solid #7FCB9B; color:#146B3A; border-radius:10px; padding:11px 12px; font:inherit; font-size:13px; font-weight:800; cursor:pointer;"><i class="fa-solid fa-plug-circle-bolt" style="font-size:17px; flex:none;"></i><span style="flex:1;">Sie kennen Ihre E-Auto-Prämie noch nicht?<span style="display:block; font-weight:600; color:#2F5F43;">Jetzt in 2 Schritten berechnen</span></span><i class="fa-solid fa-chevron-down" style="flex:none;"></i></button>
+          <sc-if value="{{ calcOpen }}" hint-placeholder-val="{{ false }}">
+                <div style="margin:10px 0 0; background:#EDF8F1; border:1.5px solid #7FCB9B; border-radius:12px; padding:12px 14px;">
+                  <div style="font-size:12px; font-weight:800; letter-spacing:.08em; text-transform:uppercase; color:#146B3A; margin-bottom:8px;"><i class="fa-solid fa-plug-circle-bolt"></i> E-Auto-Prämie berechnen · unverbindlich</div>
+                  <div style="display:grid; gap:10px;">
+                    <div><span class="sk-label">Zu versteuerndes Haushaltseinkommen / Jahr</span><select value="{{ einkommen }}" onChange="{{ onEinkommen }}" class="sk-field"><option value="bis45">bis 45.000 €</option><option value="bis60">45.001 – 60.000 €</option><option value="bis80">60.001 – 80.000 €</option><option value="bis85">80.001 – 85.000 €</option><option value="bis90">85.001 – 90.000 €</option><option value="ueber90">über 90.000 €</option></select></div>
+                    <div><span class="sk-label">Kinder unter 18 im Haushalt</span><select value="{{ kinder }}" onChange="{{ onKinder }}" class="sk-field"><option value="0">keine</option><option value="1">1 Kind</option><option value="2">2 oder mehr</option></select></div>
+                  </div>
+                  <sc-if value="{{ praemieOk }}" hint-placeholder-val="{{ true }}">
+                    <div style="margin-top:10px; display:grid; gap:8px;">
+                      <span style="font-size:14px;">Ihre voraussichtliche Prämie³: <strong style="color:#146B3A; font-size:18px;">{{ praemieFmt }} €</strong></span>
+                      <button type="button" onClick="{{ takePraemie }}" class="sk-segbtn on" style="border-radius:10px; padding:11px 14px; background:#1E8A4C; color:#fff; width:100%;"><i class="fa-solid fa-check"></i> Als Sonderzahlung übernehmen</button>
+                    </div>
+                    <div style="margin-top:6px; font-size:12px; color:#5B5B5B;">Mit der Prämie als Sonderzahlung zahlen Sie keinen eigenen Anteil – der Staat übernimmt sie nach der Zulassung.</div>
+                  </sc-if>
+                  <sc-if value="{{ praemieNone }}" hint-placeholder-val="{{ false }}"><div style="margin-top:10px; font-size:13px; color:#5B5B5B;">Mit diesen Angaben ist nach der aktuellen Tabelle keine Förderung vorgesehen – wir prüfen Ihre Situation gern persönlich.</div></sc-if>
+                </div>
+</sc-if>
             </div>
             <div>
               <span class="sk-label">Fahrleistung pro Jahr *</span>
@@ -208,38 +227,6 @@ select.sk-field { -webkit-appearance:none; appearance:none; background:#fff url(
               </select>
             </div>
           </div>
-          <sc-if value="{{ calcOpen }}" hint-placeholder-val="{{ false }}">
-                <div style="margin:-4px 0 16px; background:#FFF4F7; border:1.5px solid #FFC2D2; border-radius:12px; padding:12px 14px;">
-                  <div style="font-size:12px; font-weight:800; letter-spacing:.08em; text-transform:uppercase; color:#9F1E41; margin-bottom:8px;">E-Auto-Prämie berechnen · vorläufig, unverbindlich</div>
-                  <div class="sk-grid2">
-                    <div><span class="sk-label">Zu versteuerndes Haushaltseinkommen / Jahr</span><select value="{{ einkommen }}" onChange="{{ onEinkommen }}" class="sk-field"><option value="bis45">bis 45.000 €</option><option value="bis60">45.001 – 60.000 €</option><option value="bis80">60.001 – 80.000 €</option><option value="bis85">80.001 – 85.000 €</option><option value="bis90">85.001 – 90.000 €</option><option value="ueber90">über 90.000 €</option></select></div>
-                    <div><span class="sk-label">Kinder unter 18 im Haushalt</span><select value="{{ kinder }}" onChange="{{ onKinder }}" class="sk-field"><option value="0">keine</option><option value="1">1 Kind</option><option value="2">2 oder mehr</option></select></div>
-                  </div>
-                  <sc-if value="{{ praemieOk }}" hint-placeholder-val="{{ true }}">
-                    <div style="margin-top:10px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;">
-                      <span style="font-size:14px;">Ihre voraussichtliche Prämie³: <strong style="color:#9F1E41; font-size:18px;">{{ praemieFmt }} €</strong></span>
-                      <button type="button" onClick="{{ takePraemie }}" class="sk-segbtn on" style="border-radius:10px; padding:10px 14px;">Als Sonderzahlung übernehmen</button>
-                    </div>
-                    <div style="margin-top:6px; font-size:12px; color:#5B5B5B;">Mit der Prämie als Sonderzahlung zahlen Sie keinen eigenen Anteil – der Staat übernimmt sie nach der Zulassung.</div>
-                  </sc-if>
-                  <sc-if value="{{ praemieNone }}" hint-placeholder-val="{{ false }}"><div style="margin-top:10px; font-size:13px; color:#5B5B5B;">Mit diesen Angaben ist nach der aktuellen Tabelle keine Förderung vorgesehen – wir prüfen Ihre Situation gern persönlich.</div></sc-if>
-                </div>
-</sc-if>
-          <div style="margin-bottom:14px;">
-            <span class="sk-label">Fahrzeug *</span>
-            <div class="sk-seg">
-              <button type="button" onClick="{{ setKonfAktion }}" class="sk-segbtn {{ konfAktionCls }}">Aktionsmodell wie abgebildet</button>
-              <button type="button" onClick="{{ setKonfWunsch }}" class="sk-segbtn {{ konfWunschCls }}">Eigene Wunschkonfiguration</button>
-            </div>
-            <sc-if value="{{ konfWunsch }}" hint-placeholder-val="{{ false }}">
-              <div style="margin-top:10px;">
-                <span class="sk-label">Ihre Wünsche (Farbe, Ausstattung, Motor)</span>
-                <textarea value="{{ konfText }}" onChange="{{ onKonfText }}" rows="2" class="sk-field" style="resize:vertical; min-height:64px;" placeholder="z. B. andere Farbe, größere Felgen, Winterpaket, Automatik …"></textarea>
-                <div style="margin-top:6px; font-size:12px; color:#6B6B6B;">Wir rechnen Ihre Wunschkonfiguration zum Aktionsvorteil – die Rate kann abweichen.</div>
-              </div>
-            </sc-if>
-          </div>
-
           <div style="margin-bottom:14px;">
             <span class="sk-label">Konfigurations-Code (optional)</span>
             <input value="{{ configCode }}" onChange="{{ onConfigCode }}" placeholder="falls vorhanden" class="sk-field" style="letter-spacing:.06em;" />
@@ -255,10 +242,10 @@ select.sk-field { -webkit-appearance:none; appearance:none; background:#fff url(
             </div>
             <sc-if value="{{ loyalMissing }}" hint-placeholder-val="{{ false }}"><div style="margin-top:10px; font-size:13px; font-weight:700; color:#9F1E41;"><i class="fa-solid fa-circle-exclamation"></i> Bitte wählen Sie Ja oder Nein.</div></sc-if>
           </div>
-          <label style="display:flex; gap:14px; align-items:center; margin-bottom:16px; background:#FFF4F7; border:1.5px solid #FFC2D2; border-radius:14px; padding:14px 16px; cursor:pointer;">
+          <label style="display:flex; gap:14px; align-items:center; margin-bottom:16px; background:#EDF8F1; border:1.5px solid #7FCB9B; border-radius:14px; padding:14px 16px; cursor:pointer;">
             <span style="width:44px; height:44px; border-radius:11px; background:#000; color:#FF2B62; display:grid; place-items:center; font-size:20px; flex:none;"><i class="fa-solid fa-plug-circle-bolt"></i></span>
             <span style="flex:1; min-width:0; line-height:1.4;">
-              <span style="display:block; font-size:12px; font-weight:800; letter-spacing:.1em; text-transform:uppercase; color:#9F1E41;">E-Auto-Prämie</span>
+              <span style="display:block; font-size:12px; font-weight:800; letter-spacing:.1em; text-transform:uppercase; color:#146B3A;"><i class="fa-solid fa-plug-circle-bolt"></i> E-Auto-Prämie</span>
               <span style="display:block; font-size:15px; font-weight:800; color:#0D0D0D;">Der Staat übernimmt meine Sonderzahlung (E-Auto-Prämie³)</span>
               <span style="display:block; font-size:12px; color:#5B5B5B; margin-top:2px;">Wir beraten Sie zur Beantragung — kostenlos und unverbindlich.</span>
             </span>
@@ -288,6 +275,7 @@ select.sk-field { -webkit-appearance:none; appearance:none; background:#fff url(
         </div>
         </sc-if>
 
+        <div class="sk-fbar"><div style="min-width:0; line-height:1.15;"><div style="font-size:11px; color:#6B6B6B; font-weight:600;">{{ rateLabel }}</div><div style="font-size:24px; font-weight:800; color:var(--sk-mint); letter-spacing:-.03em; white-space:nowrap;">{{ rateFmt }}{{ rateEur }}</div><div style="font-size:11px; color:#6B6B6B; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Sonderzahlung {{ anzahlungFmt }} €</div></div><button type="submit" class="sk-primary" style="width:auto; flex:none; padding:14px 18px; font-size:15px; box-shadow:none;">Jetzt Angebot anfragen</button></div>
       </form>
     </div>
 
@@ -312,7 +300,7 @@ select.sk-field { -webkit-appearance:none; appearance:none; background:#fff url(
         </div>
           <div data-ueberf="1" style="margin-top:6px; font-size:12px; color:#5B5B5B; display:flex; justify-content:space-between; gap:8px;"><span>zzgl. Überführung</span><span style="font-weight:800; color:#0D0D0D;">1.190&nbsp;€ <s style="font-weight:600; color:#8A8A8A; margin-left:4px;">1.730&nbsp;€</s></span></div>
         <div style="margin-top:8px; font-size:12px; color:#000; font-weight:800;"><i class="fa-solid fa-heart" style="color:#FF2B62;"></i> {{ loyalHint }}</div>
-        <div style="margin-top:6px; font-size:12px; color:#9F1E41; font-weight:700;"><i class="fa-solid fa-hand-holding-dollar"></i> {{ eigenanteilNote }}</div>
+        <div style="margin-top:6px; font-size:12px; color:#146B3A; font-weight:700;">{{ eigenanteilNote }}</div>
         <div style="margin-top:16px; padding-top:16px; border-top:1px solid #E8E8E8; display:flex; align-items:center; gap:12px;">
           <div style="width:44px; height:44px; border-radius:999px; overflow:hidden; flex:none;"><img src="../img/martin-braunheim.jpeg" alt="Martin Braunheim" style="width:100%; height:100%; object-fit:cover; display:block;" /></div>
           <div style="font-size:13px; line-height:1.4;"><strong>Martin Braunheim</strong><br><span style="color:#6B6B6B;">Ihr CUPRA Berater</span></div>
@@ -544,7 +532,7 @@ class Component extends DCLogic {
       erwerbsart: modeLabel, kundentyp: s.kundentyp,
       sonderzahlung: String(this.effAnz()), eigenanteil_sonderzahlung: String((s.foerderung && this.praemie() > 0) ? Math.max(0, Number(s.anzahlung) - this.praemie()) : Number(s.anzahlung)), laufzeit_monate: String(s.laufzeit),
       fahrleistung_km: String(s.km), wunschfarbe: s.color,
-      konfigurationscode: s.configCode, konfiguration: (s.konfig === 'wunsch' ? 'Wunschkonfiguration' : 'Aktionsmodell wie abgebildet'), konfiguration_wuensche: s.konfText, haushaltseinkommen_band: s.einkommen, kinder_unter_18: s.kinder, e_auto_praemie_geschaetzt: String(this.praemie()), berechnete_rate: String(rate), waehrung: 'EUR', e_auto_foerderung: s.foerderung ? 'ja' : 'nein', loyalitaetskunde: s.loyal || 'nein',
+      konfigurationscode: s.configCode, konfiguration: (s.configCode ? 'Eigene Konfiguration (Code)' : 'Aktionsmodell'), haushaltseinkommen_band: s.einkommen, kinder_unter_18: s.kinder, e_auto_praemie_geschaetzt: String(this.praemie()), berechnete_rate: String(rate), waehrung: 'EUR', e_auto_foerderung: s.foerderung ? 'ja' : 'nein', loyalitaetskunde: s.loyal || 'nein',
       vorname: s.vorname, nachname: s.nachname, telefon: s.phone, email: s.email,
       anliegen: anliegen, probefahrt: probefahrtLabel, nachricht: s.message, einwilligung: s.consent ? 'ja' : 'nein',
       termin: terminText, termin_datum: (probe ? s.terminDatum : ''), termin_uhrzeit: (probe ? s.terminUhrzeit : ''), termin_dauer_min: '45',

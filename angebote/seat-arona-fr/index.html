@@ -136,7 +136,7 @@ try{window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:'view_con
     .sk-facts   { grid-template-columns: repeat(3, 1fr); }
     .sk-haus3   { grid-template-columns: 1fr 1fr; }
     .sk-map iframe { min-height: 300px; }
-    .sk-navcta { display: none; }
+    .sk-navcta { font-size:13px !important; padding:9px 12px !important; }
   }
   .sk-stickyhead { position:sticky; top:0; z-index:50; }
   @media (max-width: 600px) {
@@ -149,6 +149,7 @@ try{window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:'view_con
     .sk-stickyhead { display: contents; }
     .sk-annbar { position: sticky; top:0; z-index:51; }
     .sk-hidesm  { display: none !important; }
+    .sk-navcta  { display: none !important; }
     .sk-page    { padding-bottom: 74px; }
     .sk-mobilebar { display: flex; align-items: center; justify-content: space-between; gap: 12px; position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; background: #fff; border-top: 1px solid #E7ECE9; padding: 10px 14px; box-shadow: 0 -6px 20px rgba(0,0,0,0.10); }
   }
@@ -186,6 +187,16 @@ try{window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:'view_con
     .sk-herowrap .sk-cwrap { border-radius:20px; overflow:hidden; box-shadow:0 24px 60px rgba(32,31,30,0.18); position:sticky; top:130px; }
     .sk-herowrap .sk-carousel > img { aspect-ratio:4/3; max-height:none; }
     .sk-heroinfo { padding:0 !important; }
+  }
+  .sk-herothumbs { display:none; }
+  @media (min-width:921px){
+    .sk-heroleft { position:sticky; top:130px; }
+    .sk-herowrap .sk-cwrap { position:relative !important; top:auto !important; }
+    .sk-herothumbs { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:14px; }
+    .sk-herothumbs button { padding:0; border:0; cursor:pointer; border-radius:14px; overflow:hidden; aspect-ratio:16/10; background:#000; box-shadow:0 10px 28px rgba(32,31,30,0.14); outline:2px solid transparent; outline-offset:3px; transition:transform .2s ease, outline-color .2s ease; }
+    .sk-herothumbs button:hover { transform:translateY(-2px); }
+    .sk-herothumbs button.on { outline-color:var(--sk-mint); }
+    .sk-herothumbs img { width:100%; height:100%; object-fit:cover; display:block; }
   }
   .sk-specbadges { display:flex; flex-wrap:wrap; gap:8px; }
   .sk-sb { display:inline-flex; align-items:center; gap:7px; font-size:13px; font-weight:600; color:var(--sk-ink); background:var(--sk-paper); border:1px solid #E1E8E4; padding:8px 13px; border-radius:10px; }
@@ -249,6 +260,7 @@ try{window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:'view_con
 
   <!-- Hero -->
   <div class="sk-herowrap">
+  <div class="sk-heroleft">
   <section class="sk-cwrap">
     <div class="sk-carousel" onScroll="{{ onCarouselScroll }}">
       <img fetchpriority="high" decoding="async" src="img/arona-hero.avif" alt="SEAT Arona FR Front" />
@@ -266,6 +278,8 @@ try{window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:'view_con
       </sc-for>
     </div>
   </section>
+  <div class="sk-herothumbs"><button type="button" onClick="{{ thumbA }}" class="{{ thumbACls }}" aria-label="Foto 2"><img loading="lazy" decoding="async" src="img/arona-heck.avif" alt="SEAT Arona FR Heck" /></button><button type="button" onClick="{{ thumbB }}" class="{{ thumbBCls }}" aria-label="Foto 3"><img loading="lazy" decoding="async" src="img/arona-top.avif" alt="SEAT Arona FR Ansicht" /></button></div>
+  </div>
 
   <section class="sk-container sk-heroinfo" style="padding-top:clamp(22px,4vw,34px); padding-bottom:6px;">
     <h1 style="margin:0; font-size:clamp(26px,5vw,40px); line-height:1.05; letter-spacing:-.02em; font-weight:800;">SEAT Arona FR 1.0 TSI</h1>
@@ -275,20 +289,17 @@ try{window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:'view_con
       <span style="display:inline-block; background:#fff; color:#111; border-radius:0; padding:6px 10px; font-size:11px; font-weight:900; letter-spacing:.14em; text-transform:uppercase; line-height:1;">Privat-Leasing</span>
       <div style="margin-top:16px; font-size:12px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:rgba(255,255,255,0.62);">Monatliche Rate</div>
       <div style="display:flex; align-items:baseline; gap:10px; line-height:1; margin-top:4px;">
-          <span style="font-size:clamp(64px,10vw,92px); font-weight:800; letter-spacing:-.04em; color:var(--sk-mint);">99&nbsp;€</span>
-          <span style="font-size:clamp(18px,2.6vw,22px); font-weight:800; color:#fff;">mtl.¹</span>
+        <span style="font-size:clamp(64px,10vw,92px); font-weight:800; letter-spacing:-.04em; color:var(--sk-mint);">99&nbsp;€</span>
+        <span style="font-size:clamp(18px,2.6vw,22px); font-weight:800; color:#fff;">mtl.¹</span>
       </div>
-      <div style="margin-top:10px; font-size:14px; color:rgba(255,255,255,0.62); line-height:1.55;">24 Monate · 10.000 km/Jahr · inkl. MwSt.<br>zzgl. Überführung <strong style="color:#fff;">1.190&nbsp;€</strong> <s style="opacity:.7;">1.730 €</s></div>
-      <div style="margin-top:16px; display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:8px;">
-        <div style="background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.09); border-radius:12px; padding:12px 14px; min-width:0;"><div style="font-size:11px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:rgba(255,255,255,0.62); margin-bottom:5px; white-space:nowrap;">Lieferzeit</div><div style="font-size:18px; font-weight:800; letter-spacing:-.01em; line-height:1.15;">nur 6 Monate</div><span style="display:block; font-size:12px; font-weight:600; color:rgba(255,255,255,0.62); margin-top:3px;">statt üblicher Wartezeit</span></div>
-        <div style="background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.09); border-radius:12px; padding:12px 14px; min-width:0;"><div style="font-size:11px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:rgba(255,255,255,0.62); margin-bottom:5px; white-space:nowrap;">Sonderzahlung</div><div style="font-size:18px; font-weight:800; letter-spacing:-.01em; line-height:1.15;">1.990&nbsp;€</div><span style="display:block; font-size:12px; font-weight:600; color:rgba(255,255,255,0.62); margin-top:3px;">einmalig</span></div>
-      </div>
+      <div style="margin-top:8px; font-size:14px; color:rgba(255,255,255,0.62);">inkl. MwSt. · zzgl. Überführung <strong style="color:#fff;">1.190&nbsp;€</strong> <s style="opacity:.7;">1.730 €</s></div>
+      <ul style="list-style:none; margin:14px 0 0; padding:0; border-top:1px solid rgba(255,255,255,0.09);"><li style="display:flex; align-items:center; gap:11px; padding:9px 0; border-bottom:1px solid rgba(255,255,255,0.09);"><i class="fa-solid fa-circle-check" style="color:var(--sk-mint); font-size:16px; flex:none; width:18px; text-align:center;"></i><span style="flex:1; font-size:14px; color:rgba(255,255,255,0.62);">Laufzeit</span><strong style="font-size:15px; font-weight:800; white-space:nowrap;">24 Monate</strong></li><li style="display:flex; align-items:center; gap:11px; padding:9px 0; border-bottom:1px solid rgba(255,255,255,0.09);"><i class="fa-solid fa-circle-check" style="color:var(--sk-mint); font-size:16px; flex:none; width:18px; text-align:center;"></i><span style="flex:1; font-size:14px; color:rgba(255,255,255,0.62);">Laufleistung</span><strong style="font-size:15px; font-weight:800; white-space:nowrap;">10.000 km/Jahr</strong></li><li style="display:flex; align-items:center; gap:11px; padding:9px 0; border-bottom:1px solid rgba(255,255,255,0.09);"><i class="fa-solid fa-circle-check" style="color:var(--sk-mint); font-size:16px; flex:none; width:18px; text-align:center;"></i><span style="flex:1; font-size:14px; color:rgba(255,255,255,0.62);">Lieferzeit</span><strong style="font-size:15px; font-weight:800; white-space:nowrap;">6 Monate</strong></li><li style="display:flex; align-items:center; gap:11px; padding:9px 0; border-bottom:1px solid rgba(255,255,255,0.09);"><i class="fa-solid fa-circle-check" style="color:var(--sk-mint); font-size:16px; flex:none; width:18px; text-align:center;"></i><span style="flex:1; font-size:14px; color:rgba(255,255,255,0.62);">Sonderzahlung</span><strong style="font-size:15px; font-weight:800; white-space:nowrap;">1.990&nbsp;€</strong></li></ul>
       
-      
+      <div style="margin-top:16px; padding-top:14px; border-top:1px solid rgba(255,255,255,0.12); display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;"><span style="font-size:12px; font-weight:600; color:rgba(255,255,255,0.62);">Ein Leasing-Angebot der</span><img loading="lazy" decoding="async" src="img/logo-as-quer-white.webp" alt="AS Automobile · SEAT · CUPRA · Škoda" style="height:30px; width:auto; display:block;" /></div>
     </div>
     <div style="display:flex; flex-wrap:wrap; gap:9px 18px; font-size:14px; font-weight:600; color:var(--sk-ink); margin-bottom:9px;"><span style="display:inline-flex; align-items:center; gap:7px;"><i class="fa-solid fa-gas-pump" style="color:var(--sk-green);"></i> Benzin</span><span style="display:inline-flex; align-items:center; gap:7px;"><i class="fa-solid fa-gears" style="color:var(--sk-green);"></i> 6-Gang Schaltgetriebe</span><span style="display:inline-flex; align-items:center; gap:7px;"><i class="fa-solid fa-bolt" style="color:var(--sk-green);"></i> 116 PS</span><span style="display:inline-flex; align-items:center; gap:7px;"><i class="fa-solid fa-palette" style="color:var(--sk-green);"></i> Fiord Blau / Schwarz</span><span style="display:inline-flex; align-items:center; gap:7px;"><i class="fa-solid fa-snowflake" style="color:var(--sk-green);"></i> Klimaautomatik</span></div>
     <div style="display:flex; flex-wrap:wrap; gap:9px 18px; font-size:13px; color:#6B6B6B; padding-top:9px; border-top:1px solid #EEEEEE; max-width:640px;"><span style="display:inline-flex; align-items:center; gap:7px;"><i class="fa-solid fa-user" style="color:#8A8A8A;"></i> Privatkunden-Angebot</span><span style="display:inline-flex; align-items:center; gap:7px;"><i class="fa-solid fa-car" style="color:#8A8A8A;"></i> Neuwagen · sofort verfügbar</span></div>
-    <div style="margin-top:14px; display:flex; gap:12px; align-items:flex-start; background:#F5F4F3; border-radius:12px; padding:12px 14px; max-width:640px;"><i class="fa-solid fa-sliders" style="color:var(--sk-mint); font-size:18px; margin-top:3px; flex:none;"></i><div style="font-size:13px; line-height:1.5; color:#333;"><strong style="color:var(--sk-ink);">Aktionsfahrzeug wie abgebildet – aber nicht Ihre einzige Möglichkeit.</strong> Andere Farbe, Ausstattung oder Motorisierung? Wir rechnen Ihnen Ihre Wunschkonfiguration zum Aktionsvorteil – im Formular einfach „Eigene Wunschkonfiguration“ wählen.</div></div>
+    <div style="margin-top:14px; display:flex; gap:12px; align-items:flex-start; background:#F5F4F3; border-radius:12px; padding:12px 14px; max-width:640px;"><i class="fa-solid fa-sliders" style="color:var(--sk-mint); font-size:18px; margin-top:3px; flex:none;"></i><div style="font-size:13px; line-height:1.5; color:#333;"><strong style="color:var(--sk-ink);">Individuell konfigurierbar.</strong> Farbe, Ausstattung und Motorisierung stellen wir gern nach Ihren Wünschen zusammen.</div></div>
     
     <div style="display:flex; gap:12px; flex-wrap:wrap; margin-top:22px;">
       <a href="anfrage/" style="display:inline-flex; align-items:center; gap:10px; text-decoration:none; background:var(--sk-mint); color:var(--sk-green); font-weight:800; box-shadow:0 8px 22px rgba(0,0,0,0.22); font-size:16px; padding:15px 28px; border-radius:10px;" style-hover="background:var(--sk-mint-600);">
@@ -781,6 +792,7 @@ class Component extends DCLogic {
     for (let k = 0; k < total; k++) {
       dots.push({ cls: k === idx ? 'on' : '', onClick: () => { const el = document.querySelector('.sk-carousel'); if (el) el.scrollTo({ left: el.clientWidth * k, behavior: 'smooth' }); this.setState({ imgIdx: k }); } });
     }
+    const goImg = (k) => () => { const el = document.querySelector('.sk-carousel'); if (el) el.scrollTo({ left: el.clientWidth * k, behavior: 'smooth' }); this.setState({ imgIdx: k }); };
     const onCarouselScroll = (e) => { const el = e.target; const k = Math.round(el.scrollLeft / el.clientWidth); if (k !== (this.state.imgIdx || 0)) this.setState({ imgIdx: k }); };
 
     const isLeasing = s.mode === 'leasing';
@@ -827,7 +839,7 @@ class Component extends DCLogic {
 
       // gallery
       imgCounter: (idx + 1) + '/' + total,
-      dots,
+      dots, thumbA: goImg(1), thumbB: goImg(2), thumbACls: idx === 1 ? 'on' : '', thumbBCls: idx === 2 ? 'on' : '',
       onCarouselScroll,
       activeImg: s.activeImg,
       setImg0: pickImg('img/arona-hero.avif'),

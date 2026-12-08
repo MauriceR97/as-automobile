@@ -141,7 +141,7 @@ try{window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:'view_con
     .sk-facts   { grid-template-columns: repeat(3, 1fr); }
     .sk-haus3   { grid-template-columns: 1fr 1fr; }
     .sk-map iframe { min-height: 300px; }
-    .sk-navcta { display: none; }
+    .sk-navcta { font-size:13px !important; padding:9px 12px !important; }
   }
   .sk-stickyhead { position:sticky; top:0; z-index:50; }
   @media (max-width: 600px) {
@@ -154,6 +154,7 @@ try{window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:'view_con
     .sk-stickyhead { display: contents; }
     .sk-annbar { position: sticky; top:0; z-index:51; }
     .sk-hidesm  { display: none !important; }
+    .sk-navcta  { display: none !important; }
     .sk-page    { padding-bottom: 74px; }
     .sk-mobilebar { display: flex; align-items: center; justify-content: space-between; gap: 12px; position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; background: #fff; border-top: 1px solid #E8E8E8; padding: 10px 14px; box-shadow: 0 -6px 20px rgba(0,0,0,0.10); }
   }
@@ -191,6 +192,16 @@ try{window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:'view_con
     .sk-herowrap .sk-cwrap { border-radius:20px; overflow:hidden; box-shadow:0 24px 60px rgba(32,31,30,0.18); position:sticky; top:130px; }
     .sk-herowrap .sk-carousel > img { aspect-ratio:4/3; max-height:none; }
     .sk-heroinfo { padding:0 !important; }
+  }
+  .sk-herothumbs { display:none; }
+  @media (min-width:921px){
+    .sk-heroleft { position:sticky; top:130px; }
+    .sk-herowrap .sk-cwrap { position:relative !important; top:auto !important; }
+    .sk-herothumbs { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:14px; }
+    .sk-herothumbs button { padding:0; border:0; cursor:pointer; border-radius:14px; overflow:hidden; aspect-ratio:16/10; background:#000; box-shadow:0 10px 28px rgba(32,31,30,0.14); outline:2px solid transparent; outline-offset:3px; transition:transform .2s ease, outline-color .2s ease; }
+    .sk-herothumbs button:hover { transform:translateY(-2px); }
+    .sk-herothumbs button.on { outline-color:var(--sk-mint); }
+    .sk-herothumbs img { width:100%; height:100%; object-fit:cover; display:block; }
   }
   .sk-specbadges { display:flex; flex-wrap:wrap; gap:8px; }
   .sk-sb { display:inline-flex; align-items:center; gap:7px; font-size:13px; font-weight:600; color:var(--sk-ink); background:var(--sk-paper); border:1px solid #E4E4E4; padding:8px 13px; border-radius:10px; }
@@ -253,6 +264,7 @@ try{window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:'view_con
 
   <!-- Hero -->
   <div class="sk-herowrap">
+  <div class="sk-heroleft">
   <section class="sk-cwrap">
     <div class="sk-carousel" onScroll="{{ onCarouselScroll }}">
       <img fetchpriority="high" decoding="async" src="img/raval-hero.webp" alt="CUPRA Raval Front" />
@@ -276,6 +288,8 @@ try{window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:'view_con
       </sc-for>
     </div>
   </section>
+  <div class="sk-herothumbs"><button type="button" onClick="{{ thumbA }}" class="{{ thumbACls }}" aria-label="Foto 2"><img loading="lazy" decoding="async" src="img/raval-seite.webp" alt="CUPRA Raval Seitenansicht" /></button><button type="button" onClick="{{ thumbB }}" class="{{ thumbBCls }}" aria-label="Foto 3"><img loading="lazy" decoding="async" src="img/raval-fahrt.webp" alt="CUPRA Raval in Fahrt" /></button></div>
+  </div>
 
   <section class="sk-container sk-heroinfo" style="padding-top:clamp(22px,4vw,34px); padding-bottom:6px;">
     <div style="display:inline-flex; align-items:center; gap:8px; color:var(--sk-mint); font-size:13px; font-weight:800; letter-spacing:.12em; text-transform:uppercase; margin:0 0 12px;"><i class="fa-solid fa-hourglass-half"></i> Benefit-Aktion · nur bis 17.12.2026</div><h1 style="margin:0; font-size:clamp(26px,5vw,40px); line-height:1.05; letter-spacing:-.02em; font-weight:800;">Der neue CUPRA Raval Plus</h1>
@@ -285,20 +299,17 @@ try{window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:'view_con
       <span style="display:inline-block; background:#fff; color:#111; border-radius:0; padding:6px 10px; font-size:11px; font-weight:900; letter-spacing:.14em; text-transform:uppercase; line-height:1;">Privat-Leasing</span>
       <div style="margin-top:16px; font-size:12px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:rgba(255,255,255,0.62);">Monatliche Rate</div>
       <div style="display:flex; align-items:baseline; gap:10px; line-height:1; margin-top:4px;">
-          <span style="font-size:clamp(64px,10vw,92px); font-weight:800; letter-spacing:-.04em; color:var(--sk-mint);">129&nbsp;€</span>
-          <span style="font-size:clamp(18px,2.6vw,22px); font-weight:800; color:#fff;">mtl.¹</span>
+        <span style="font-size:clamp(64px,10vw,92px); font-weight:800; letter-spacing:-.04em; color:var(--sk-mint);">129&nbsp;€</span>
+        <span style="font-size:clamp(18px,2.6vw,22px); font-weight:800; color:#fff;">mtl.¹</span>
       </div>
-      <div style="margin-top:10px; font-size:14px; color:rgba(255,255,255,0.62); line-height:1.55;">36 Monate · 10.000 km/Jahr · inkl. MwSt.<br>zzgl. Überführung <strong style="color:#fff;">1.190&nbsp;€</strong> <s style="opacity:.7;">1.730 €</s></div>
-      <div style="margin-top:16px; display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:8px;">
-        <div style="background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.09); border-radius:12px; padding:12px 14px; min-width:0;"><div style="font-size:11px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:rgba(255,255,255,0.62); margin-bottom:5px; white-space:nowrap;">Lieferzeit</div><div style="font-size:18px; font-weight:800; letter-spacing:-.01em; line-height:1.15;">nur 6 Monate</div><span style="display:block; font-size:12px; font-weight:600; color:rgba(255,255,255,0.62); margin-top:3px;">statt üblicher Wartezeit</span></div>
-        <div style="position:relative; overflow:hidden; background:color-mix(in srgb, var(--sk-mint) 14%, transparent); border:1px solid color-mix(in srgb, var(--sk-mint) 50%, transparent); border-radius:12px; padding:12px 14px; min-width:0;"><i class="fa-solid fa-plug-circle-bolt" aria-hidden="true" style="position:absolute; right:-6px; top:-8px; font-size:56px; color:var(--sk-mint); opacity:.14; transform:rotate(-12deg);"></i><div style="position:relative; display:flex; align-items:center; gap:7px; font-size:11px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:rgba(255,255,255,0.62); margin-bottom:5px; white-space:nowrap;"><i class="fa-solid fa-plug-circle-bolt" style="color:var(--sk-mint); font-size:13px;"></i> E-Auto-Prämie³</div><div style="position:relative; font-size:18px; font-weight:800; letter-spacing:-.01em; line-height:1.15;">bis zu 6.000&nbsp;€</div><span style="position:relative; display:block; font-size:12px; font-weight:600; color:rgba(255,255,255,0.62); margin-top:3px;">als Anzahlung – übernimmt der Staat</span></div>
-      </div>
-      <div style="margin-top:12px; display:flex; align-items:center; gap:12px; border:1px solid color-mix(in srgb, var(--sk-mint) 45%, transparent); background:color-mix(in srgb, var(--sk-mint) 12%, transparent); border-radius:12px; padding:11px 12px 11px 14px;"><i class="fa-solid fa-heart" style="color:var(--sk-mint); font-size:18px; flex:none;"></i><div style="flex:1; min-width:0;"><div style="font-size:13px; font-weight:800; line-height:1.3;">Loyalitätsrate für CUPRA- &amp; SEAT-Fahrer⁵</div><div style="font-size:12px; color:rgba(255,255,255,0.62); line-height:1.4; margin-top:2px;">Ein auf Sie zugelassener CUPRA oder SEAT, seit mind. 6 Monaten in Ihrem Besitz.</div></div><div style="flex:none; text-align:right; white-space:nowrap;"><span style="font-size:clamp(22px,3vw,26px); font-weight:800; letter-spacing:-.03em; color:var(--sk-mint); line-height:1;">108&nbsp;€</span><span style="font-size:12px; font-weight:800; color:var(--sk-mint);"> mtl.</span></div></div>
-      <a href="#praemie" style="margin-top:14px; display:flex; align-items:center; justify-content:space-between; gap:10px; text-decoration:none; color:#fff; font-size:13px; font-weight:700; padding-top:12px; border-top:1px solid rgba(255,255,255,0.12);" style-hover="color:var(--sk-mint);"><span style="display:inline-flex; align-items:center; gap:9px;"><i class="fa-solid fa-hand-holding-dollar" style="color:var(--sk-mint);"></i> Die Sonderzahlung übernimmt der Staat³ – Prämie berechnen</span><i class="fa-solid fa-arrow-right" style="color:var(--sk-mint);"></i></a>
+      <div style="margin-top:8px; font-size:14px; color:rgba(255,255,255,0.62);">inkl. MwSt. · zzgl. Überführung <strong style="color:#fff;">1.190&nbsp;€</strong> <s style="opacity:.7;">1.730 €</s></div>
+      <ul style="list-style:none; margin:14px 0 0; padding:0; border-top:1px solid rgba(255,255,255,0.09);"><li style="display:flex; align-items:center; gap:11px; padding:9px 0; border-bottom:1px solid rgba(255,255,255,0.09);"><i class="fa-solid fa-circle-check" style="color:var(--sk-mint); font-size:16px; flex:none; width:18px; text-align:center;"></i><span style="flex:1; font-size:14px; color:rgba(255,255,255,0.62);">Laufzeit</span><strong style="font-size:15px; font-weight:800; white-space:nowrap;">36 Monate</strong></li><li style="display:flex; align-items:center; gap:11px; padding:9px 0; border-bottom:1px solid rgba(255,255,255,0.09);"><i class="fa-solid fa-circle-check" style="color:var(--sk-mint); font-size:16px; flex:none; width:18px; text-align:center;"></i><span style="flex:1; font-size:14px; color:rgba(255,255,255,0.62);">Laufleistung</span><strong style="font-size:15px; font-weight:800; white-space:nowrap;">10.000 km/Jahr</strong></li><li style="display:flex; align-items:center; gap:11px; padding:9px 0; border-bottom:1px solid rgba(255,255,255,0.09);"><i class="fa-solid fa-circle-check" style="color:var(--sk-mint); font-size:16px; flex:none; width:18px; text-align:center;"></i><span style="flex:1; font-size:14px; color:rgba(255,255,255,0.62);">Lieferzeit</span><strong style="font-size:15px; font-weight:800; white-space:nowrap;">6 Monate</strong></li><li style="display:flex; align-items:center; gap:11px; padding:9px 0; border-bottom:1px solid rgba(255,255,255,0.09);"><i class="fa-solid fa-plug-circle-bolt" style="color:var(--sk-mint); font-size:16px; flex:none; width:18px; text-align:center;"></i><span style="flex:1; font-size:14px; color:rgba(255,255,255,0.62);">E-Auto-Prämie³</span><strong style="font-size:15px; font-weight:800; white-space:nowrap;">bis zu 6.000&nbsp;€</strong></li></ul>
+      <div style="margin-top:14px; display:flex; align-items:center; gap:12px; border:1px solid color-mix(in srgb, var(--sk-mint) 45%, transparent); background:color-mix(in srgb, var(--sk-mint) 12%, transparent); border-radius:12px; padding:10px 14px;"><i class="fa-solid fa-heart" style="color:var(--sk-mint); font-size:16px; flex:none;"></i><div style="flex:1; min-width:0; font-size:13px; line-height:1.3;"><strong style="font-weight:800;">Loyalitätsrate⁵</strong><span style="color:rgba(255,255,255,0.62);"> · für CUPRA- &amp; SEAT-Fahrer</span></div><div style="flex:none; white-space:nowrap;"><span style="font-size:clamp(20px,3vw,24px); font-weight:800; letter-spacing:-.03em; color:var(--sk-mint); line-height:1;">108&nbsp;€</span><span style="font-size:12px; font-weight:800; color:var(--sk-mint);"> mtl.</span></div></div>
+      <div style="margin-top:16px; padding-top:14px; border-top:1px solid rgba(255,255,255,0.12); display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;"><span style="font-size:12px; font-weight:600; color:rgba(255,255,255,0.62);">Ein Leasing-Angebot der</span><img loading="lazy" decoding="async" src="img/logo-as-quer-white.webp" alt="AS Automobile · SEAT · CUPRA · Škoda" style="height:30px; width:auto; display:block;" /></div>
     </div>
     <div style="display:flex; flex-wrap:wrap; gap:9px 18px; font-size:14px; font-weight:600; color:var(--sk-ink); margin-bottom:9px;"><span style="display:inline-flex; align-items:center; gap:7px;"><i class="fa-solid fa-plug" style="color:var(--sk-green);"></i> 100 % elektrisch</span><span style="display:inline-flex; align-items:center; gap:7px;"><i class="fa-solid fa-bolt" style="color:var(--sk-green);"></i> 135 PS</span><span style="display:inline-flex; align-items:center; gap:7px;"><i class="fa-solid fa-battery-three-quarters" style="color:var(--sk-green);"></i> 37 kWh</span><span style="display:inline-flex; align-items:center; gap:7px;"><i class="fa-solid fa-palette" style="color:var(--sk-green);"></i> Fiord Blue</span><span style="display:inline-flex; align-items:center; gap:7px;"><i class="fa-solid fa-shield-halved" style="color:var(--sk-green);"></i> 5 Jahre Garantie⁴</span></div>
     <div style="display:flex; flex-wrap:wrap; gap:9px 18px; font-size:13px; color:#6B6B6B; padding-top:9px; border-top:1px solid #EEEEEE; max-width:640px;"><span style="display:inline-flex; align-items:center; gap:7px;"><i class="fa-solid fa-user" style="color:#8A8A8A;"></i> Privatkunden-Angebot</span><span style="display:inline-flex; align-items:center; gap:7px;"><i class="fa-solid fa-car" style="color:#8A8A8A;"></i> Neuwagen · viele Fahrzeuge ab Mai lieferbar</span></div>
-    <div style="margin-top:14px; display:flex; gap:12px; align-items:flex-start; background:#F5F4F3; border-radius:12px; padding:12px 14px; max-width:640px;"><i class="fa-solid fa-sliders" style="color:var(--sk-mint); font-size:18px; margin-top:3px; flex:none;"></i><div style="font-size:13px; line-height:1.5; color:#333;"><strong style="color:var(--sk-ink);">Aktionsfahrzeug wie abgebildet – aber nicht Ihre einzige Möglichkeit.</strong> Andere Farbe, Ausstattung oder Motorisierung? Wir rechnen Ihnen Ihre Wunschkonfiguration zum Aktionsvorteil – im Formular einfach „Eigene Wunschkonfiguration“ wählen.</div></div>
+    <div style="margin-top:14px; display:flex; gap:12px; align-items:flex-start; background:#F5F4F3; border-radius:12px; padding:12px 14px; max-width:640px;"><i class="fa-solid fa-sliders" style="color:var(--sk-mint); font-size:18px; margin-top:3px; flex:none;"></i><div style="font-size:13px; line-height:1.5; color:#333;"><strong style="color:var(--sk-ink);">Individuell konfigurierbar.</strong> Farbe, Ausstattung und Motorisierung stellen wir gern nach Ihren Wünschen zusammen.</div></div>
     
 
     <div style="display:flex; gap:12px; flex-wrap:wrap; margin-top:22px;">
@@ -521,7 +532,7 @@ try{window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:'view_con
         <p style="margin:12px 0 0; font-size:11px; color:#8A8A8A; line-height:1.55;">Vorläufig und unverbindlich. Maßgeblich ist der Durchschnitt des zu versteuernden Einkommens aus den letzten beiden Steuerbescheiden; Antrag durch den Kunden beim BAFA innerhalb von 12 Monaten nach Erstzulassung, Haltedauer 36 Monate. Nur für Privatpersonen.</p>
       </div>
 
-      <p style="margin:22px 0 0; font-size:12px; color:#6B6B6B; line-height:1.6;">³ Die Höhe der Förderung ist einkommensabhängig; Beantragung, Prüfung der Voraussetzungen und Auszahlung erfolgen eigenverantwortlich durch den Kunden. Infos: <a href="https://www.bundesumweltministerium.de/" target="_blank" rel="noopener" style="color:#9F1E41; font-weight:600;">bundesumweltministerium.de</a></p>
+      <p style="margin:22px 0 0; font-size:12px; color:#6B6B6B; line-height:1.6;">³ Die Höhe der Förderung richtet sich nach der Fördertabelle des Bundes (Haushaltseinkommen, Kinder unter 18) und ist individuell – bis zu 6.000 € sind nicht garantiert; Beantragung, Prüfung der Voraussetzungen und Auszahlung erfolgen eigenverantwortlich durch den Kunden. Infos: <a href="https://www.bundesumweltministerium.de/" target="_blank" rel="noopener" style="color:#9F1E41; font-weight:600;">bundesumweltministerium.de</a></p>
     </div>
   </section>
 
@@ -781,7 +792,7 @@ try{window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:'view_con
         <p style="margin:0 0 4px; color:#BDBDBD; font-weight:700;">Leasingangebot</p>
         <p style="margin:0 0 12px;">¹ Ein Angebot der SEAT Leasing, Zweigniederlassung der Volkswagen Leasing GmbH, Gifhorner Str. 57, 38112 Braunschweig, für die wir als ungebundener Vermittler gemeinsam mit dem Kunden die für den Abschluss des Leasing-Vertrags nötigen Vertragsunterlagen zusammenstellen. Privatkunden-Leasingangebot: Fahrzeugpreis 29.850,00 €, Sonderzahlung 6.000,00 €, Vertragslaufzeit 36 Monate, jährliche Fahrleistung 10.000 km, 36 monatliche Raten à <strong style="color:#fff;">129,00 €</strong>, zzgl. Überführungskosten i. H. v. 1.190,00 € (reduziert, regulär 1.730,00 €), Gesamtbetrag 10.644,00 €. Ohne Gebrauchtwagenabrechnung; Mehrkilometer 8,33 ct, Minderkilometer 3,09 ct, jeweils 2.500 km berechnungsfrei. Bonität vorausgesetzt. Benefit-Aktion, gültig bis 17.12.2026 bzw. solange der Vorrat reicht. Alle Preise inkl. MwSt. zzgl. Überführungs- und Zulassungskosten. Änderungen und Irrtümer vorbehalten. Für Verbraucher besteht ein gesetzliches Widerrufsrecht.</p>
         <p style="margin:0 0 12px;">² Die Steuerbefreiung wird bei erstmaliger Zulassung des Elektrofahrzeugs in der Zeit vom 18.05.2011 bis 31.12.2030 für zehn Jahre ab dem Tag der erstmaligen Zulassung gewährt, längstens jedoch bis zum 31.12.2035.</p>
-        <p style="margin:0 0 12px;">³ Der als Sonderzahlung eingesetzte Betrag kann im Zuge des E-Auto-Förderprogramms des Bundesumweltministeriums in Höhe von bis zu 6.000,00 € rückerstattet werden. Die Höhe des Förderbetrags ist abhängig vom zu versteuernden Haushaltsjahreseinkommen und der im Haushalt lebenden Kinder unter 18 Jahren. Die Beantragung der Förderung, die Prüfung der Fördervoraussetzungen sowie die Auszahlung des Förderbetrags erfolgen eigenverantwortlich durch den Kunden. Weitere Informationen unter www.bundesumweltministerium.de.</p>
+        <p style="margin:0 0 12px;">³ Der als Sonderzahlung eingesetzte Betrag kann im Zuge des E-Auto-Förderprogramms des Bundesumweltministeriums in Höhe von bis zu 6.000,00 € rückerstattet werden. Die Höhe des Förderbetrags ist abhängig vom zu versteuernden Haushaltsjahreseinkommen und der im Haushalt lebenden Kinder unter 18 Jahren und richtet sich nach der Fördertabelle des Bundes; sie ist damit individuell, ein Betrag von 6.000,00 € ist nicht garantiert. Die Beantragung der Förderung, die Prüfung der Fördervoraussetzungen sowie die Auszahlung des Förderbetrags erfolgen eigenverantwortlich durch den Kunden. Weitere Informationen unter www.bundesumweltministerium.de.</p>
         <p style="margin:0 0 12px;">⁴ SEAT S.A. („Garantiegeber") gewährt allen Erstkäufern („Garantienehmer") kostenlos eine 5-jährige Herstellergarantie für sämtliche Neufahrzeuge der Marke CUPRA, die ab dem 21.12.2023 neu ab Werk in Deutschland bestellt werden, hinsichtlich aller Mängel in Werkstoff und Werkarbeit („CUPRA Neuwagengarantie"). Die Laufzeit der Garantie beträgt mindestens 2 Jahre ohne Kilometerbeschränkung und endet nach 5 Jahren oder einer maximalen Gesamtlaufleistung von 150.000 km, je nachdem, welches Ereignis zuerst eintritt. Die Garantie beginnt ab Übergabe des Fahrzeugs oder ab dem Datum der Erstzulassung, je nachdem, welches Ereignis zuerst eintritt. Unabhängig davon beginnt die Laufzeit der Garantie, wenn das Fahrzeug durch einen SEAT | CUPRA Partner im Gebiet des Europäischen Wirtschaftsraums (EWR) oder der Schweiz ausgeliefert, zugelassen oder genutzt wird. Im Garantiefall beauftragt die SEAT S.A. die SEAT Deutschland GmbH bzw. die SEAT | CUPRA Servicepartner mit der Beseitigung des Mangels (Nachbesserung). Wenden Sie sich im Garantiefall bitte an einen CUPRA Servicepartner.</p>
 
         <p style="margin:0 0 12px;">⁵ Loyalitätsrate: 36 monatliche Raten à 108,00 € statt 129,00 € bei sonst gleichen Konditionen (Sonderzahlung 6.000,00 €, Laufzeit 36 Monate, jährliche Fahrleistung 10.000 km, zzgl. Überführungskosten 1.190,00 € (reduziert, regulär 1.730,00 €); Gesamtbetrag 9.888,00 €). Voraussetzung: Auf den Leasingnehmer ist ein CUPRA oder SEAT zugelassen, der sich seit mindestens 6 Monaten in seinem Besitz befindet. Nachweis durch Vorlage der Zulassungsbescheinigung Teil I. Bonität vorausgesetzt.</p>
@@ -859,6 +870,7 @@ class Component extends DCLogic {
     for (let k = 0; k < total; k++) {
       dots.push({ cls: k === idx ? 'on' : '', onClick: () => { const el = document.querySelector('.sk-carousel'); if (el) el.scrollTo({ left: el.clientWidth * k, behavior: 'smooth' }); this.setState({ imgIdx: k }); } });
     }
+    const goImg = (k) => () => { const el = document.querySelector('.sk-carousel'); if (el) el.scrollTo({ left: el.clientWidth * k, behavior: 'smooth' }); this.setState({ imgIdx: k }); };
     const onCarouselScroll = (e) => { const el = e.target; const k = Math.round(el.scrollLeft / el.clientWidth); if (k !== (this.state.imgIdx || 0)) this.setState({ imgIdx: k }); };
 
     const isLeasing = s.mode === 'leasing';
@@ -906,7 +918,7 @@ class Component extends DCLogic {
       // gallery
       imgCounter: (idx + 1) + '/' + total,
       isFirstImg: idx === 0,
-      dots,
+      dots, thumbA: goImg(1), thumbB: goImg(2), thumbACls: idx === 1 ? 'on' : '', thumbBCls: idx === 2 ? 'on' : '',
       onCarouselScroll,
       activeImg: s.activeImg,
       setImg0: pickImg('img/raval-nacht.webp'),
