@@ -89,6 +89,8 @@ fbq('init','1422851823195089');fbq('track','PageView');
     .sk-segbtn { padding:13px; font-size:15px; }
     .sk-primary { font-size:17px; padding:18px; }
   }
+  .sk-fbar { display:none; position:fixed; left:0; right:0; bottom:0; z-index:60; background:#fff; border-top:1px solid #E8E8E8; padding:10px 14px; box-shadow:0 -6px 20px rgba(0,0,0,0.10); align-items:center; justify-content:space-between; gap:12px; }
+  @media (max-width:860px) { .sk-fbar { display:flex; } body { padding-bottom:86px; } #CookiebotWidget, #CybotCookiebotDialogBottomWidget { bottom:96px !important; } }
   .sk-field { width:100%; font-family:inherit; font-size:16px; padding:13px 14px; border:1px solid #D5DDD9; border-radius:9px; outline:none; background:#fff; color:var(--sk-ink); }
   .sk-yn { background:transparent !important; padding:0 !important; gap:12px !important; }
 .sk-yn .sk-segbtn { background:#fff; border:1.5px solid #D6D6D6; color:#0D0D0D; }
@@ -158,12 +160,12 @@ select.sk-field { -webkit-appearance:none; appearance:none; background:#fff url(
 
     <!-- Formular -->
     <div class="sk-formcard" style="background:#fff; border:1px solid #E7ECE9; border-radius:18px; padding:clamp(22px,4vw,34px);">
-      <div class="sk-msum" style="align-items:center; gap:14px; background:#0E3A2F; color:#fff; border-radius:14px; padding:12px; margin-bottom:22px;">
-        <div style="width:92px; height:64px; border-radius:10px; overflow:hidden; flex:none;"><img src="../img/elroq-studio.webp" alt="Škoda Elroq Essence" style="width:100%; height:100%; object-fit:cover; display:block;" /></div>
-        <div style="min-width:0; flex:1;">
+      <div class="sk-msum" style="position:relative; align-items:center; gap:14px; background:#0E3A2F; color:#fff; border-radius:14px; padding:12px; margin-bottom:22px;">
+        <div style="width:92px; height:64px; border-radius:10px; overflow:hidden; flex:none;"><img src="../img/elroq-dorf.webp" alt="Škoda Elroq Essence" style="width:100%; height:100%; object-fit:cover; display:block;" /></div>
+        <div style="min-width:0; flex:1;"><div style="display:inline-block; background:#FFD500; color:#111; border-radius:6px; padding:3px 7px; font-size:9px; font-weight:900; letter-spacing:.04em; text-transform:uppercase; margin-bottom:4px; white-space:nowrap; max-width:100%; overflow:hidden; text-overflow:ellipsis;">Benefit-Aktion · Lieferzeit 6 Monate</div>
           <div style="font-weight:800; font-size:15px;">Škoda Elroq Essence</div>
           <div style="display:flex; align-items:baseline; gap:6px; line-height:1.1; margin-top:2px;"><span style="font-size:28px; white-space:nowrap; font-weight:800; color:#78FAAF; letter-spacing:-.03em;">{{ rateFmt }}{{ rateEur }}</span><span style="font-size:12px; font-weight:700;">{{ rateMtl }}</span></div>
-          <div style="font-size:11px; color:rgba(255,255,255,0.72); margin-top:2px;">{{ laufzeit }} Mon. · {{ kmFmt }} km · 6.000 € SZ = E-Förderung³</div>
+          <div style="font-size:11px; color:rgba(255,255,255,0.72); margin-top:2px;">{{ laufzeit }} Mon. · {{ kmFmt }} km · {{ anzahlungFmt }} € Sonderzahlung</div>
         </div>
       </div>
       <form onSubmit="{{ onSubmit }}">
@@ -171,7 +173,8 @@ select.sk-field { -webkit-appearance:none; appearance:none; background:#fff url(
         <!-- Angebotsanfrage (einstufig) -->
         <sc-if value="{{ step4 }}" hint-placeholder-val="{{ true }}">
         <div>
-          <h1 style="margin:0 0 6px; font-size:clamp(22px,4vw,28px); font-weight:800; letter-spacing:-.02em;">Jetzt Angebot sichern</h1>
+          
+          <h1 style="margin:0 0 6px; font-size:clamp(22px,4vw,28px); font-weight:800; letter-spacing:-.02em;">Jetzt Angebot anfragen</h1>
           <p style="margin:0 0 20px; font-size:15px; color:#5B6863;">Hinterlassen Sie Ihre Daten — Sie erhalten Ihr unverbindliches Leasing-Angebot kurzfristig von uns.</p>
 
           <div style="margin-bottom:18px;">
@@ -192,12 +195,27 @@ select.sk-field { -webkit-appearance:none; appearance:none; background:#fff url(
           </div>
           <div class="sk-grid2" style="margin-bottom:14px;">
             <div>
-              <span class="sk-label">Laufzeit *</span>
-              <select value="{{ laufzeit }}" onChange="{{ onLaufzeit }}" class="sk-field">
-                <option value="24">24 Monate</option>
-                <option value="36">36 Monate</option>
-                <option value="48">48 Monate</option>
-              </select>
+              <span class="sk-label">Sonderzahlung *</span>
+              <select value="{{ anzahlung }}" onChange="{{ onAnz }}" class="sk-field"><option value="6000">6.000 €</option><option value="5500">5.500 €</option><option value="5000">5.000 €</option><option value="4500">4.500 €</option><option value="4000">4.000 €</option><option value="3500">3.500 €</option><option value="3000">3.000 €</option><option value="2000">2.000 €</option><option value="1000">1.000 €</option><option value="0">0 €</option></select>
+              <div style="margin-top:6px; font-size:12px; font-weight:800; color:#146B3A;">{{ eigenanteilNote }}</div>
+              <button type="button" onClick="{{ toggleCalc }}" style="margin-top:8px; width:100%; display:flex; align-items:center; gap:10px; text-align:left; background:#EDF8F1; border:1.5px solid #7FCB9B; color:#146B3A; border-radius:10px; padding:11px 12px; font:inherit; font-size:13px; font-weight:800; cursor:pointer;"><i class="fa-solid fa-plug-circle-bolt" style="font-size:17px; flex:none;"></i><span style="flex:1;">Sie kennen Ihre E-Auto-Prämie noch nicht?<span style="display:block; font-weight:600; color:#2F5F43;">Jetzt in 2 Schritten berechnen</span></span><i class="fa-solid fa-chevron-down" style="flex:none;"></i></button>
+          <sc-if value="{{ calcOpen }}" hint-placeholder-val="{{ false }}">
+                <div style="margin:10px 0 0; background:#EDF8F1; border:1.5px solid #7FCB9B; border-radius:12px; padding:12px 14px;">
+                  <div style="font-size:12px; font-weight:800; letter-spacing:.08em; text-transform:uppercase; color:#146B3A; margin-bottom:8px;"><i class="fa-solid fa-plug-circle-bolt"></i> E-Auto-Prämie berechnen · unverbindlich</div>
+                  <div style="display:grid; gap:10px;">
+                    <div><span class="sk-label">Zu versteuerndes Haushaltseinkommen / Jahr</span><select value="{{ einkommen }}" onChange="{{ onEinkommen }}" class="sk-field"><option value="bis45">bis 45.000 €</option><option value="bis60">45.001 – 60.000 €</option><option value="bis80">60.001 – 80.000 €</option><option value="bis85">80.001 – 85.000 €</option><option value="bis90">85.001 – 90.000 €</option><option value="ueber90">über 90.000 €</option></select></div>
+                    <div><span class="sk-label">Kinder unter 18 im Haushalt</span><select value="{{ kinder }}" onChange="{{ onKinder }}" class="sk-field"><option value="0">keine</option><option value="1">1 Kind</option><option value="2">2 oder mehr</option></select></div>
+                  </div>
+                  <sc-if value="{{ praemieOk }}" hint-placeholder-val="{{ true }}">
+                    <div style="margin-top:10px; display:grid; gap:8px;">
+                      <span style="font-size:14px;">Ihre voraussichtliche Prämie³: <strong style="color:#146B3A; font-size:18px;">{{ praemieFmt }} €</strong></span>
+                      <button type="button" onClick="{{ takePraemie }}" class="sk-segbtn on" style="border-radius:10px; padding:11px 14px; background:#1E8A4C; color:#fff; width:100%;"><i class="fa-solid fa-check"></i> Als Sonderzahlung übernehmen</button>
+                    </div>
+                    <div style="margin-top:6px; font-size:12px; color:#5B5B5B;">Mit der Prämie als Sonderzahlung zahlen Sie keinen eigenen Anteil – der Staat übernimmt sie nach der Zulassung.</div>
+                  </sc-if>
+                  <sc-if value="{{ praemieNone }}" hint-placeholder-val="{{ false }}"><div style="margin-top:10px; font-size:13px; color:#5B5B5B;">Mit diesen Angaben ist nach der aktuellen Tabelle keine Förderung vorgesehen – wir prüfen Ihre Situation gern persönlich.</div></sc-if>
+                </div>
+</sc-if>
             </div>
             <div>
               <span class="sk-label">Fahrleistung pro Jahr *</span>
@@ -213,11 +231,11 @@ select.sk-field { -webkit-appearance:none; appearance:none; background:#fff url(
             <span class="sk-label">Konfigurations-Code (optional)</span>
             <input value="{{ configCode }}" onChange="{{ onConfigCode }}" placeholder="falls vorhanden" class="sk-field" style="letter-spacing:.06em;" />
           </div>
-          <label style="display:flex; gap:14px; align-items:center; margin-bottom:16px; background:#EEFBF3; border:1.5px solid #B9EFCB; border-radius:14px; padding:14px 16px; cursor:pointer;">
+          <label style="display:flex; gap:14px; align-items:center; margin-bottom:16px; background:#EDF8F1; border:1.5px solid #7FCB9B; border-radius:14px; padding:14px 16px; cursor:pointer;">
             <span style="width:44px; height:44px; border-radius:11px; background:#0E3A2F; color:#78FAAF; display:grid; place-items:center; font-size:20px; flex:none;"><i class="fa-solid fa-plug-circle-bolt"></i></span>
             <span style="flex:1; min-width:0; line-height:1.4;">
-              <span style="display:block; font-size:12px; font-weight:800; letter-spacing:.1em; text-transform:uppercase; color:#0E3A2F;">E-Auto-Prämie</span>
-              <span style="display:block; font-size:15px; font-weight:800; color:#0D0D0D;">Ich möchte meine Sonderzahlung über die E-Auto-Förderung zurückholen³</span>
+              <span style="display:block; font-size:12px; font-weight:800; letter-spacing:.1em; text-transform:uppercase; color:#146B3A;"><i class="fa-solid fa-plug-circle-bolt"></i> E-Auto-Prämie</span>
+              <span style="display:block; font-size:15px; font-weight:800; color:#0D0D0D;">Der Staat übernimmt meine Sonderzahlung (E-Auto-Prämie³)</span>
               <span style="display:block; font-size:12px; color:#5B6863; margin-top:2px;">Wir beraten Sie zur Beantragung — kostenlos und unverbindlich.</span>
             </span>
             <input type="checkbox" checked="{{ foerderung }}" onChange="{{ onFoerderung }}" style="width:22px; height:22px; accent-color:#78FAAF; flex:none;" />
@@ -237,7 +255,7 @@ select.sk-field { -webkit-appearance:none; appearance:none; background:#fff url(
           <div style="margin-bottom:10px;"></div>
 
           <div style="display:flex; gap:12px;">
-            <button type="submit" class="sk-primary"><i class="fa-solid fa-paper-plane"></i> Jetzt Angebot sichern</button>
+            <button type="submit" class="sk-primary"><i class="fa-solid fa-paper-plane"></i> Jetzt Angebot anfragen</button>
           </div>
           <div style="display:flex; align-items:center; gap:12px; margin-top:16px; padding-top:16px; border-top:1px solid #E7ECE9;">
             <div style="width:40px; height:40px; border-radius:999px; overflow:hidden; flex:none; border:2px solid #78FAAF;"><img src="https://onecdn.io/media/039648d0-bf62-46ea-b1d7-6424bc868767/full" alt="Martin Kedzierski" style="width:100%; height:100%; object-fit:cover; display:block;" /></div>
@@ -246,12 +264,13 @@ select.sk-field { -webkit-appearance:none; appearance:none; background:#fff url(
         </div>
         </sc-if>
 
+        <div class="sk-fbar"><div style="min-width:0; line-height:1.15;"><div style="font-size:11px; color:#6B6B6B; font-weight:600;">{{ rateLabel }}</div><div style="font-size:24px; font-weight:800; color:var(--sk-mint); letter-spacing:-.03em; white-space:nowrap;">{{ rateFmt }}{{ rateEur }}</div><div style="font-size:11px; color:#6B6B6B; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Sonderzahlung {{ anzahlungFmt }} €</div></div><button type="submit" class="sk-primary" style="width:auto; flex:none; padding:14px 18px; font-size:15px; box-shadow:none;">Jetzt Angebot anfragen</button></div>
       </form>
     </div>
 
     <!-- Zusammenfassung / Fahrzeug -->
     <aside class="sk-aside-top" style="background:#fff; border:1px solid #E7ECE9; border-radius:18px; overflow:hidden;">
-      <div class="sk-asidemedia" style="background:var(--sk-paper); display:grid; place-items:center;">
+      <div class="sk-asidemedia" style="position:relative; background:var(--sk-paper); display:grid; place-items:center;"><div style="position:absolute; top:12px; right:14px; transform:rotate(3deg); background:#FFD500; color:#111; border-radius:10px; padding:7px 11px; box-shadow:0 8px 20px rgba(0,0,0,0.25); text-align:center; line-height:1.15; z-index:2;"><div style="font-size:11px; font-weight:900; letter-spacing:.14em; text-transform:uppercase;">Benefit-Aktion</div><div style="font-size:11px; font-weight:700; margin-top:2px;">Lieferzeit nur 6 Monate</div></div>
         <img src="{{ colorImg }}" alt="Škoda Elroq Essence" style="width:100%; height:100%; object-fit:cover;" />
       </div>
       <div style="padding:20px;">
@@ -269,7 +288,7 @@ select.sk-field { -webkit-appearance:none; appearance:none; background:#fff url(
           <span style="font-size:30px; white-space:nowrap; font-weight:800; color:#0E3A2F; letter-spacing:-.03em;">{{ rateFmt }}{{ rateEur }}</span>
         </div>
           <div data-ueberf="1" style="margin-top:6px; font-size:12px; color:#5B5B5B; display:flex; justify-content:space-between; gap:8px;"><span>zzgl. Überführung</span><span style="font-weight:800; color:#0D0D0D;">990&nbsp;€</span></div>
-        <div style="margin-top:8px; font-size:12px; color:#0E3A2F; font-weight:700;"><i class="fa-solid fa-hand-holding-dollar"></i> Sonderzahlung als E-Auto-Förderung sichern³</div>
+        <div style="margin-top:8px; font-size:12px; color:#0E3A2F; font-weight:700;">{{ eigenanteilNote }}</div>
         <div style="margin-top:16px; padding-top:16px; border-top:1px solid #E7ECE9; display:flex; align-items:center; gap:12px;">
           <div style="width:44px; height:44px; border-radius:999px; overflow:hidden; flex:none;"><img src="https://onecdn.io/media/039648d0-bf62-46ea-b1d7-6424bc868767/full" alt="Martin Kedzierski" style="width:100%; height:100%; object-fit:cover; display:block;" /></div>
           <div style="font-size:13px; line-height:1.4;"><strong>Martin Kedzierski</strong><br><span style="color:#6B776F;">Ihr ŠKODA Berater</span></div>
@@ -297,13 +316,14 @@ class Component extends DCLogic {
     this.state = {
       mode: q('mode', 'leasing'),
       anzahlung: Number(q('anzahlung', 6000)) || 0,
-      laufzeit: Number(q('laufzeit', 36)) || 36,
+      laufzeit: 36,
       km: Number(q('km', 10000)) || 10000,
       color: q('color', 'Energy-Blau'),
       configCode: '',
       kundentyp: 'privat',
       probefahrt: 'nein',
       vorname: '', nachname: '', phone: '', email: '', message: '', consent: false, foerderung: true,
+      konfig: 'aktion', konfText: '', einkommen: q('einkommen', 'bis45'), kinder: q('kinder', '0'), calcTouched: !!q('einkommen', ''), calcOpen: !!q('einkommen', ''),
       formStep: 4,
       terminDatum: '', terminUhrzeit: '', terminMissing: false,
       consentMissing: false,
@@ -347,19 +367,39 @@ class Component extends DCLogic {
     return '';
   }
 
+
+  effAnz() {
+    return Number(this.state.anzahlung);
+  }
+  praemie() {
+    const s = this.state;
+    const T = { bis45: [5000, 5500, 6000], bis60: [4000, 4500, 5000], bis80: [3000, 3500, 4000], bis85: [0, 3500, 4000], bis90: [0, 0, 4000], ueber90: [0, 0, 0] };
+    const row = T[s.einkommen] || T.bis45;
+    return row[Math.min(2, Number(s.kinder) || 0)];
+  }
+  extraVals() {
+    const s = this.state;
+    const base = { konfWunsch: s.konfig === 'wunsch', konfAktionCls: s.konfig === 'aktion' ? 'on' : '', konfWunschCls: s.konfig === 'wunsch' ? 'on' : '',
+      setKonfAktion: () => this.setState({ konfig: 'aktion' }), setKonfWunsch: () => this.setState({ konfig: 'wunsch' }), konfText: s.konfText, onKonfText: (e) => this.setState({ konfText: e.target.value }) };
+    const pr = this.praemie(); const eff = Math.max(0, Number(s.anzahlung) - pr);
+    Object.assign(base, { einkommen: s.einkommen, kinder: s.kinder, onEinkommen: (e) => this.setState({ einkommen: e.target.value, calcTouched: true }), onKinder: (e) => this.setState({ kinder: e.target.value, calcTouched: true }),
+      praemieOk: pr > 0, praemieNone: pr <= 0, praemieFmt: this.fmt(pr), effSzFmt: this.fmt(eff) });
+    return base;
+  }
   fmt(n) { return Math.round(n).toLocaleString('de-DE'); }
 
   computeRate() {
     const s = this.state;
-    return 199;
+    const anzSteps = Math.max(0, (6000 - this.effAnz()) / 1000);
+    const kmSteps = Math.max(0, Math.round((Number(s.km) - 10000) / 5000));
+    return 199 + Math.round(anzSteps * 20) + kmSteps * 49;
   }
 
   rateDeviates() {
-    const s = this.state;
-    return Number(s.laufzeit) !== 36 || Number(s.km) !== 10000;
+    return false;
   }
 
-  colorImg() { return '../img/elroq-studio.webp'; }
+  colorImg() { return '../img/elroq-dorf.webp'; }
 
   getCookie(name) {
     try {
@@ -477,9 +517,9 @@ class Component extends DCLogic {
       marke: 'Škoda',
       fahrzeug: 'Škoda Elroq Essence', fahrzeug_bild: 'https://www.as-automobile-essen.de/assets/img/mail/skoda-elroq.jpg',
       erwerbsart: modeLabel, kundentyp: s.kundentyp,
-      sonderzahlung: String(s.anzahlung), laufzeit_monate: String(s.laufzeit),
+      sonderzahlung: String(this.effAnz()), eigenanteil_sonderzahlung: String((s.foerderung && this.praemie() > 0) ? Math.max(0, Number(s.anzahlung) - this.praemie()) : Number(s.anzahlung)), laufzeit_monate: String(s.laufzeit),
       fahrleistung_km: String(s.km), wunschfarbe: s.color,
-      konfigurationscode: s.configCode, berechnete_rate: String(rate), waehrung: 'EUR', e_auto_foerderung: s.foerderung ? 'ja' : 'nein',
+      konfigurationscode: s.configCode, konfiguration: (s.configCode ? 'Eigene Konfiguration (Code)' : 'Aktionsmodell'), haushaltseinkommen_band: s.einkommen, kinder_unter_18: s.kinder, e_auto_praemie_geschaetzt: String(this.praemie()), berechnete_rate: String(rate), waehrung: 'EUR', e_auto_foerderung: s.foerderung ? 'ja' : 'nein',
       vorname: s.vorname, nachname: s.nachname, telefon: s.phone, email: s.email,
       anliegen: anliegen, probefahrt: probefahrtLabel, nachricht: s.message, einwilligung: s.consent ? 'ja' : 'nein',
       termin: terminText, termin_datum: (probe ? s.terminDatum : ''), termin_uhrzeit: (probe ? s.terminUhrzeit : ''), termin_dauer_min: '45',
@@ -499,13 +539,24 @@ class Component extends DCLogic {
       window.location.href = '../danke/?' + p.toString();
     };
 
+    let done = false; const go = () => { if (!done) { done = true; goDanke(); } };
+    setTimeout(go, 3000);
+    const jobs = [];
     try {
-      fetch('https://hooks.zapier.com/hooks/catch/18583379/4uri1g8/', {
+      jobs.push(fetch('https://hooks.zapier.com/hooks/catch/18583379/4uri1g8/', {
         method: 'POST',
         headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
         body: lead.toString(), keepalive: true,
-      }).then(goDanke).catch(goDanke);
-    } catch (err) { goDanke(); }
+      }));
+    } catch (err) {}
+    try {
+      jobs.push(fetch('https://yfyhfbusjlvnpkkyisqm.supabase.co/functions/v1/webhook-lead-intake', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'x-api-key': 'tk_1db4fbec033dc5758fce5f7c7f6d658df26313dc195d0ddd' },
+        body: JSON.stringify(Object.fromEntries(lead.entries())), keepalive: true,
+      }));
+    } catch (err) {}
+    Promise.allSettled(jobs).then(go);
   }
 
   renderVals() {
@@ -557,7 +608,8 @@ class Component extends DCLogic {
       anzLabel: isLeasing ? 'Sonderzahlung' : 'Anzahlung',
       showFinance: !isKauf,
 
-      anzahlung: s.anzahlung, anzahlungFmt: this.fmt(s.anzahlung),
+      anzahlung: s.anzahlung, anzahlungFmt: this.fmt(this.effAnz()), calcOpen: !!s.calcOpen, toggleCalc: () => this.setState({ calcOpen: !this.state.calcOpen }), takePraemie: () => this.setState({ anzahlung: this.praemie(), foerderung: true, calcOpen: false, calcTouched: true }),
+      eigenanteilNote: (s.foerderung && s.calcTouched && this.praemie() > 0) ? ('Ihr Eigenanteil: ' + this.fmt(Math.max(0, Number(s.anzahlung) - this.praemie())) + ' € – ' + this.fmt(Math.min(Number(s.anzahlung), this.praemie())) + ' € übernimmt der Staat³') : '',
       laufzeit: s.laufzeit, km: s.km, kmFmt: this.fmt(s.km), color: s.color,
       onAnz: num('anzahlung'), onLaufzeit: num('laufzeit'), onKm: num('km'),
 
@@ -592,6 +644,7 @@ class Component extends DCLogic {
       onNext: () => this.next(),
       onBack: () => this.back(),
       onSubmit: (e) => this.submit(e),
+      ...this.extraVals(),
     });
   }
 }

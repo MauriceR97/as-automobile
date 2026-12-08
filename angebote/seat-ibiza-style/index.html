@@ -87,14 +87,14 @@ try{window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:'view_con
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="AS-Automobile Essen">
 <meta property="og:title" content="SEAT Ibiza Style · Leasing 99 € mtl. · 2.500 € Sonderzahlung">
-<meta property="og:description" content="1.0 MPI · 59 kW (80 PS) · BLACK WEEK bis 30.11.2026. Jetzt unverbindliches Angebot anfragen.">
+<meta property="og:description" content="1.0 MPI · 59 kW (80 PS) · BENEFIT-AKTION bis 17.12.2026. Jetzt unverbindliches Angebot anfragen.">
 <meta property="og:url" content="https://www.as-automobile-essen.de/angebote/seat-ibiza-style/">
 <meta property="og:image" content="https://www.as-automobile-essen.de/assets/og/seat-ibiza-style.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="SEAT Ibiza Style · Leasing 99 € mtl. · 2.500 € Sonderzahlung">
-<meta name="twitter:description" content="1.0 MPI · 59 kW (80 PS) · BLACK WEEK bis 30.11.2026.">
+<meta name="twitter:description" content="1.0 MPI · 59 kW (80 PS) · BENEFIT-AKTION bis 17.12.2026.">
 <meta name="twitter:image" content="https://www.as-automobile-essen.de/assets/og/seat-ibiza-style.jpg">
 <link rel="preload" as="image" href="img/ibiza-hafen.webp" fetchpriority="high">
 <script src="../../assets/ds-base.js"></script>
@@ -136,7 +136,7 @@ try{window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:'view_con
     .sk-facts   { grid-template-columns: repeat(3, 1fr); }
     .sk-haus3   { grid-template-columns: 1fr 1fr; }
     .sk-map iframe { min-height: 300px; }
-    .sk-navcta { display: none; }
+    .sk-navcta { font-size:13px !important; padding:9px 12px !important; }
   }
   .sk-stickyhead { position:sticky; top:0; z-index:50; }
   @media (max-width: 600px) {
@@ -149,6 +149,7 @@ try{window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:'view_con
     .sk-stickyhead { display: contents; }
     .sk-annbar { position: sticky; top:0; z-index:51; }
     .sk-hidesm  { display: none !important; }
+    .sk-navcta  { display: none !important; }
     .sk-page    { padding-bottom: 74px; }
     .sk-mobilebar { display: flex; align-items: center; justify-content: space-between; gap: 12px; position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; background: #fff; border-top: 1px solid #E7ECE9; padding: 10px 14px; box-shadow: 0 -6px 20px rgba(0,0,0,0.10); }
   }
@@ -186,6 +187,16 @@ try{window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:'view_con
     .sk-herowrap .sk-cwrap { border-radius:20px; overflow:hidden; box-shadow:0 24px 60px rgba(32,31,30,0.18); position:sticky; top:130px; }
     .sk-herowrap .sk-carousel > img { aspect-ratio:4/3; max-height:none; }
     .sk-heroinfo { padding:0 !important; }
+  }
+  .sk-herothumbs { display:none; }
+  @media (min-width:921px){
+    .sk-heroleft { position:sticky; top:130px; }
+    .sk-herowrap .sk-cwrap { position:relative !important; top:auto !important; }
+    .sk-herothumbs { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:14px; }
+    .sk-herothumbs button { padding:0; border:0; cursor:pointer; border-radius:14px; overflow:hidden; aspect-ratio:16/10; background:#000; box-shadow:0 10px 28px rgba(32,31,30,0.14); outline:2px solid transparent; outline-offset:3px; transition:transform .2s ease, outline-color .2s ease; }
+    .sk-herothumbs button:hover { transform:translateY(-2px); }
+    .sk-herothumbs button.on { outline-color:var(--sk-mint); }
+    .sk-herothumbs img { width:100%; height:100%; object-fit:cover; display:block; }
   }
   .sk-specbadges { display:flex; flex-wrap:wrap; gap:8px; }
   .sk-sb { display:inline-flex; align-items:center; gap:7px; font-size:13px; font-weight:600; color:var(--sk-ink); background:var(--sk-paper); border:1px solid #E1E8E4; padding:8px 13px; border-radius:10px; }
@@ -227,7 +238,7 @@ try{window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:'view_con
   <div class="sk-stickyhead">
   <!-- Announcement -->
   <div class="sk-annbar" style="background:#000; color:#fff; font-size:13px; font-weight:600; letter-spacing:.03em; text-align:center; padding:9px 16px; line-height:1.4;">
-    <strong style="color:var(--sk-mint); letter-spacing:.1em;">BLACK WEEK SALE</strong> · SEAT Ibiza Style für 99 € mtl. · Überführung 990 € statt 1.290 € · nur bis 30.11.2026
+    <strong style="color:var(--sk-mint); letter-spacing:.1em;">BENEFIT-AKTION</strong> · SEAT Ibiza Style für 99 € mtl. · Überführung 990 € statt 1.290 € · nur bis 17.12.2026
   </div>
 
   <!-- Header -->
@@ -250,8 +261,9 @@ try{window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:'view_con
 
   <!-- Hero -->
   <div class="sk-herowrap">
+  <div class="sk-heroleft">
   <section class="sk-cwrap">
-    <div style="position:absolute; top:clamp(12px,2vw,20px); left:clamp(12px,2vw,20px); z-index:3; pointer-events:none; background:#000; color:#fff; border-radius:10px; padding:10px 14px 9px; box-shadow:0 10px 28px rgba(0,0,0,0.35); line-height:1;"><div style="font-size:clamp(20px,3vw,28px); font-weight:800; letter-spacing:.04em;">BLACK <span style="color:var(--sk-mint);">WEEK</span></div><div style="margin-top:5px; font-size:11px; font-weight:700; letter-spacing:.18em; text-transform:uppercase; color:rgba(255,255,255,0.8);">Sale · nur bis 30.11.</div></div>
+    <div style="position:absolute; top:clamp(12px,2vw,20px); left:clamp(12px,2vw,20px); z-index:3; pointer-events:none; background:#000; color:#fff; border-radius:10px; padding:10px 14px 9px; box-shadow:0 10px 28px rgba(0,0,0,0.35); line-height:1;"><div style="font-size:clamp(20px,3vw,28px); font-weight:800; letter-spacing:.04em;">BLACK <span style="color:var(--sk-mint);">WEEK</span></div><div style="margin-top:5px; font-size:11px; font-weight:700; letter-spacing:.18em; text-transform:uppercase; color:rgba(255,255,255,0.8);">Sale · nur bis 17.12.</div></div>
     <div class="sk-carousel" onScroll="{{ onCarouselScroll }}">
       <img fetchpriority="high" decoding="async" src="img/ibiza-hafen.webp" alt="SEAT Ibiza Style" />
       <img loading="lazy" decoding="async" src="img/ibiza-duo.webp" alt="SEAT Ibiza in Ibiza-Stadt" />
@@ -268,43 +280,28 @@ try{window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:'view_con
       </sc-for>
     </div>
   </section>
+  <div class="sk-herothumbs"><button type="button" onClick="{{ thumbA }}" class="{{ thumbACls }}" aria-label="Foto 2"><img loading="lazy" decoding="async" src="img/ibiza-duo.webp" alt="SEAT Ibiza in Ibiza-Stadt" /></button><button type="button" onClick="{{ thumbB }}" class="{{ thumbBCls }}" aria-label="Foto 3"><img loading="lazy" decoding="async" src="img/ibiza-fahrt.webp" alt="SEAT Ibiza Style in Fahrt" /></button></div>
+  </div>
 
   <section class="sk-container sk-heroinfo" style="padding-top:clamp(22px,4vw,34px); padding-bottom:6px;">
     <h1 style="margin:0; font-size:clamp(26px,5vw,40px); line-height:1.05; letter-spacing:-.02em; font-weight:800;">SEAT Ibiza Style 1.0 MPI</h1>
     <p style="margin:10px 0 0; font-size:clamp(15px,2.4vw,18px); color:#5B6863; font-weight:500;">Neuwagen · 80 PS · 5-Gang Schaltgetriebe · Weiß.</p>
 
-    <div style="background:#000; color:#fff; border-radius:18px; padding:clamp(20px,3vw,26px); margin:20px 0 18px; box-shadow:0 18px 40px rgba(0,0,0,0.22);">
-      <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-bottom:14px;">
-        <span style="font-size:12px; font-weight:800; letter-spacing:.14em; text-transform:uppercase; color:var(--sk-mint);">Black Week Sale</span>
-        <span style="font-size:13px; font-weight:600; color:rgba(255,255,255,0.7);">nur bis 30.11.2026</span>
-      </div>
-      <div style="display:flex; align-items:baseline; gap:10px; line-height:1; margin-top:6px;">
-        <span style="font-size:clamp(64px,10vw,92px); font-weight:800; letter-spacing:-.04em; color:#fff;">99&nbsp;€</span>
+    <div style="position:relative; background:linear-gradient(165deg, #26262A 0%, #18181B 100%); color:#fff; border-radius:20px; border:1px solid rgba(255,255,255,0.08); padding:clamp(20px,3vw,26px); margin:20px 0 18px; box-shadow:0 22px 48px rgba(0,0,0,0.26);"><div style="position:absolute; top:-14px; right:18px; transform:rotate(3deg); background:#FFD500; color:#111; border-radius:12px; padding:9px 14px; box-shadow:0 10px 24px rgba(0,0,0,0.28); text-align:center; line-height:1.15; z-index:2;"><div style="font-size:12px; font-weight:900; letter-spacing:.14em; text-transform:uppercase;">Benefit-Aktion</div><div style="font-size:12px; font-weight:700; margin-top:3px;">Lieferzeit nur 6 Monate</div><div style="font-size:11px; font-weight:700; opacity:.8; margin-top:2px;">nur bis 17.12.2026</div></div>
+      <span style="display:inline-block; background:#fff; color:#111; border-radius:0; padding:6px 10px; font-size:11px; font-weight:900; letter-spacing:.14em; text-transform:uppercase; line-height:1;">Privat-Leasing</span>
+      <div style="margin-top:16px; font-size:12px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:rgba(255,255,255,0.62);">Monatliche Rate</div>
+      <div style="display:flex; align-items:baseline; gap:10px; line-height:1; margin-top:4px;">
+        <span style="font-size:clamp(64px,10vw,92px); font-weight:800; letter-spacing:-.04em; color:var(--sk-mint);">99&nbsp;€</span>
         <span style="font-size:clamp(18px,2.6vw,22px); font-weight:800; color:#fff;">mtl.¹</span>
       </div>
-      <div style="margin-top:10px; font-size:14px; color:rgba(255,255,255,0.7);">Privat-Leasing · 48 Monate · 10.000 km/Jahr · inkl. MwSt.</div>
-      <div style="margin-top:18px; padding:14px 0; border-top:1px solid rgba(255,255,255,0.16); border-bottom:1px solid rgba(255,255,255,0.16); display:flex; align-items:center; justify-content:space-between; gap:14px;">
-        <div style="min-width:0;">
-          <div style="font-size:11px; font-weight:800; letter-spacing:.14em; text-transform:uppercase; color:var(--sk-mint); margin-bottom:4px;">Loyalitätsprämie</div>
-          <div style="font-size:15px; font-weight:800;">Sie fahren CUPRA oder SEAT?</div>
-          <div style="font-size:13px; color:rgba(255,255,255,0.65); margin-top:2px;">Dann nur</div>
-        </div>
-        <div style="flex:none; font-size:clamp(28px,4vw,34px); font-weight:800; letter-spacing:-.03em; color:var(--sk-mint); line-height:1; white-space:nowrap;">85&nbsp;€<span style="font-size:14px; font-weight:800; color:#fff;"> mtl.²</span></div>
-      </div>
-      <div style="margin-top:14px; display:flex; align-items:center; justify-content:space-between; gap:14px; flex-wrap:wrap;">
-        <div style="display:flex; align-items:center; gap:10px;">
-          <span style="display:inline-flex; align-items:baseline; gap:6px; background:var(--sk-mint); color:#fff; border-radius:10px; padding:8px 12px; font-weight:800; line-height:1;"><span style="font-size:22px; letter-spacing:-.02em;">2.500&nbsp;€</span><span style="font-size:13px;">Sonderzahlung</span></span>
-          <span style="font-size:12px; color:rgba(255,255,255,0.75); line-height:1.35;">einmalig<br>zzgl. Überführung 990&nbsp;€</span>
-        </div>
-        <div style="text-align:right;">
-          <div style="font-size:13px; color:rgba(255,255,255,0.7);">zzgl. Überführung</div>
-          <div style="font-size:20px; font-weight:800;"><s style="font-size:14px; font-weight:600; color:rgba(255,255,255,0.5); margin-right:6px;">1.290&nbsp;€</s>990&nbsp;€</div>
-        </div>
-      </div>
+      <div style="margin-top:8px; font-size:14px; color:rgba(255,255,255,0.62);">inkl. MwSt. · zzgl. Überführung <strong style="color:#fff;">1.190&nbsp;€</strong> <s style="opacity:.7;">1.730 €</s></div>
+      <ul style="list-style:none; margin:14px 0 0; padding:0; border-top:1px solid rgba(255,255,255,0.09);"><li style="display:flex; align-items:center; gap:11px; padding:9px 0; border-bottom:1px solid rgba(255,255,255,0.09);"><i class="fa-solid fa-circle-check" style="color:var(--sk-mint); font-size:16px; flex:none; width:18px; text-align:center;"></i><span style="flex:1; font-size:14px; color:rgba(255,255,255,0.62);">Laufzeit</span><strong style="font-size:15px; font-weight:800; white-space:nowrap;">48 Monate</strong></li><li style="display:flex; align-items:center; gap:11px; padding:9px 0; border-bottom:1px solid rgba(255,255,255,0.09);"><i class="fa-solid fa-circle-check" style="color:var(--sk-mint); font-size:16px; flex:none; width:18px; text-align:center;"></i><span style="flex:1; font-size:14px; color:rgba(255,255,255,0.62);">Laufleistung</span><strong style="font-size:15px; font-weight:800; white-space:nowrap;">10.000 km/Jahr</strong></li><li style="display:flex; align-items:center; gap:11px; padding:9px 0; border-bottom:1px solid rgba(255,255,255,0.09);"><i class="fa-solid fa-circle-check" style="color:var(--sk-mint); font-size:16px; flex:none; width:18px; text-align:center;"></i><span style="flex:1; font-size:14px; color:rgba(255,255,255,0.62);">Lieferzeit</span><strong style="font-size:15px; font-weight:800; white-space:nowrap;">6 Monate</strong></li><li style="display:flex; align-items:center; gap:11px; padding:9px 0; border-bottom:1px solid rgba(255,255,255,0.09);"><i class="fa-solid fa-circle-check" style="color:var(--sk-mint); font-size:16px; flex:none; width:18px; text-align:center;"></i><span style="flex:1; font-size:14px; color:rgba(255,255,255,0.62);">Sonderzahlung</span><strong style="font-size:15px; font-weight:800; white-space:nowrap;">2.500&nbsp;€</strong></li></ul>
+      <div style="margin-top:14px; display:flex; align-items:center; gap:12px; border:1px solid color-mix(in srgb, var(--sk-mint) 45%, transparent); background:color-mix(in srgb, var(--sk-mint) 12%, transparent); border-radius:12px; padding:10px 14px;"><i class="fa-solid fa-heart" style="color:var(--sk-mint); font-size:16px; flex:none;"></i><div style="flex:1; min-width:0; font-size:13px; line-height:1.3;"><strong style="font-weight:800;">Loyalitätsrate⁵</strong><span style="color:rgba(255,255,255,0.62);"> · für CUPRA- &amp; SEAT-Fahrer</span></div><div style="flex:none; white-space:nowrap;"><span style="font-size:clamp(20px,3vw,24px); font-weight:800; letter-spacing:-.03em; color:var(--sk-mint); line-height:1;">85&nbsp;€</span><span style="font-size:12px; font-weight:800; color:var(--sk-mint);"> mtl.</span></div></div>
+      <div style="margin-top:16px; padding-top:14px; border-top:1px solid rgba(255,255,255,0.12); display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;"><span style="font-size:12px; font-weight:600; color:rgba(255,255,255,0.62);">Ein Leasing-Angebot der</span><img loading="lazy" decoding="async" src="img/logo-as-quer-white.webp" alt="AS Automobile · SEAT · CUPRA · Škoda" style="height:30px; width:auto; display:block;" /></div>
     </div>
-    <div style="display:flex; align-items:center; gap:12px; margin:0 0 16px; padding:12px 14px; border:1px solid #E6E3E1; border-radius:12px; background:#fff;"><span style="flex:none; width:38px; height:38px; border-radius:10px; background:#000; color:var(--sk-mint); display:grid; place-items:center; font-size:16px;"><i class="fa-solid fa-sliders"></i></span><span style="line-height:1.35; min-width:0;"><span style="display:block; font-size:15px; font-weight:800; color:var(--sk-ink);">Komplett individuell konfigurierbar</span><span style="display:block; font-size:13px; color:#6B6B6B;">Farbe, Ausstattung &amp; Extras nach Ihren Wünschen⁴</span></span></div>
     <div style="display:flex; flex-wrap:wrap; gap:9px 18px; font-size:14px; font-weight:600; color:var(--sk-ink); margin-bottom:9px;"><span style="display:inline-flex; align-items:center; gap:7px;"><i class="fa-solid fa-gas-pump" style="color:var(--sk-green);"></i> Benzin</span><span style="display:inline-flex; align-items:center; gap:7px;"><i class="fa-solid fa-gears" style="color:var(--sk-green);"></i> 5-Gang Schaltgetriebe</span><span style="display:inline-flex; align-items:center; gap:7px;"><i class="fa-solid fa-bolt" style="color:var(--sk-green);"></i> 80 PS</span><span style="display:inline-flex; align-items:center; gap:7px;"><i class="fa-solid fa-palette" style="color:var(--sk-green);"></i> Weiß</span><span style="display:inline-flex; align-items:center; gap:7px;"><i class="fa-solid fa-snowflake" style="color:var(--sk-green);"></i> Klimaanlage</span></div>
     <div style="display:flex; flex-wrap:wrap; gap:9px 18px; font-size:13px; color:#6B6B6B; padding-top:9px; border-top:1px solid #EEEEEE; max-width:640px;"><span style="display:inline-flex; align-items:center; gap:7px;"><i class="fa-solid fa-user" style="color:#8A8A8A;"></i> Privatkunden-Angebot</span><span style="display:inline-flex; align-items:center; gap:7px;"><i class="fa-solid fa-car" style="color:#8A8A8A;"></i> Neuwagen</span></div>
+    <div style="margin-top:14px; display:flex; gap:12px; align-items:flex-start; background:#F5F4F3; border-radius:12px; padding:12px 14px; max-width:640px;"><i class="fa-solid fa-sliders" style="color:var(--sk-mint); font-size:18px; margin-top:3px; flex:none;"></i><div style="font-size:13px; line-height:1.5; color:#333;"><strong style="color:var(--sk-ink);">Individuell konfigurierbar.</strong> Farbe, Ausstattung und Motorisierung stellen wir gern nach Ihren Wünschen zusammen.</div></div>
     
     <div style="display:flex; gap:12px; flex-wrap:wrap; margin-top:22px;">
       <a href="anfrage/" style="display:inline-flex; align-items:center; gap:10px; text-decoration:none; background:var(--sk-mint); color:#fff; font-weight:800; box-shadow:0 8px 22px rgba(0,0,0,0.22); font-size:16px; padding:15px 28px; border-radius:10px;" style-hover="background:var(--sk-mint-600);">
@@ -462,11 +459,14 @@ try{window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:'view_con
   </section>
 
   <!-- Leasing-Angebot (feste Konditionen) -->
-  <section style="background:linear-gradient(160deg, var(--sk-green) 0%, var(--sk-green-700) 100%); color:#fff;">
-    <div class="sk-container sk-sect" style="text-align:center;">
+  <section style="position:relative; overflow:hidden; background:var(--sk-green-700); color:#fff;">
+    <div aria-hidden="true" style="position:absolute; inset:0; background:url('img/ibiza-hafen.webp') center 60%/cover no-repeat; filter:saturate(.8);"></div>
+    <div aria-hidden="true" style="position:absolute; inset:0; background:linear-gradient(160deg, var(--sk-green) 0%, var(--sk-green-700) 100%); opacity:.78;"></div>
+    <div aria-hidden="true" style="position:absolute; inset:0; background:radial-gradient(ellipse at 50% 45%, rgba(0,0,0,0) 0%, rgba(0,0,0,.45) 100%);"></div>
+    <div class="sk-container sk-sect" style="position:relative; text-align:center;">
       <div style="display:inline-flex; align-items:center; gap:10px; font-size:13px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--sk-mint); margin-bottom:12px;"><span style="width:26px; height:2px; background:var(--sk-mint);"></span> Ihr Leasing-Angebot <span style="width:26px; height:2px; background:var(--sk-mint);"></span></div>
       <h2 style="margin:0; font-size:clamp(24px,4vw,32px); font-weight:800; letter-spacing:-.02em;">SEAT Ibiza Style im Privat-Leasing</h2>
-      <div style="display:inline-flex; align-items:center; gap:8px; margin-top:14px; background:rgba(255,255,255,0.12); border:1px solid rgba(255,255,255,0.22); border-radius:999px; padding:7px 16px; font-size:13px; font-weight:700;"><i class="fa-solid fa-hourglass-half" style="color:var(--sk-mint);"></i> BLACK WEEK · nur bis 30.11.2026</div>
+      <div style="display:inline-flex; align-items:center; gap:8px; margin-top:14px; background:rgba(255,255,255,0.12); border:1px solid rgba(255,255,255,0.22); border-radius:999px; padding:7px 16px; font-size:13px; font-weight:700;"><i class="fa-solid fa-hourglass-half" style="color:var(--sk-mint);"></i> BENEFIT-AKTION · nur bis 17.12.2026</div>
       <div style="margin:22px 0 4px;"></div>
       <div style="display:flex; align-items:baseline; justify-content:center; gap:10px; margin:0 0 8px;">
         <span style="font-size:clamp(58px,11vw,88px); font-weight:800; letter-spacing:-.03em; color:var(--sk-mint); line-height:1;">99&nbsp;€</span>
@@ -505,6 +505,7 @@ try{window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:'view_con
         <div style="font-weight:800; font-size:14px; letter-spacing:.06em; text-transform:uppercase; color:var(--sk-green); margin:22px 0 10px;">Allgemeine Daten</div>
         <div style="display:flex; justify-content:space-between; padding:9px 0; border-bottom:1px solid #EEF2F0;"><span style="color:#4A564F;">Laufzeit</span><strong>48 Monate</strong></div>
         <div style="display:flex; justify-content:space-between; padding:9px 0; border-bottom:1px solid #EEF2F0;"><span style="color:#4A564F;">Jährliche Fahrleistung</span><strong>10.000 km</strong></div>
+        <div style="display:flex; justify-content:space-between; padding:9px 0; border-bottom:1px solid #EFEFEF;"><span style="color:#4A4A4A;">Lieferzeit</span><strong>nur 6 Monate</strong></div>
         <div style="display:flex; justify-content:space-between; padding:9px 0;"><span style="color:#4A564F;">Leasing-Gesamtbetrag</span><strong>7.252 €</strong></div>
           <div style="display:flex; justify-content:space-between; padding:9px 0; border-top:1px solid #EEF2F0;"><span style="color:var(--sk-mint-600);">Gesamtbetrag CUPRA- &amp; SEAT-Fahrer²</span><strong style="color:var(--sk-mint-600);">6.580 €</strong></div>
 
@@ -709,7 +710,7 @@ try{window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:'view_con
   <section style="background:var(--sk-green-700); color:#fff;">
     <div class="sk-container sk-sect" style="max-width:900px; text-align:center;">
       <h2 style="margin:0 0 14px; font-size:clamp(28px,5vw,38px); font-weight:800; letter-spacing:-.02em; line-height:1.1;">Sichern Sie sich diesen Ibiza Style — <span style="color:var(--sk-mint)">99 € mtl.</span></h2>
-      <p style="margin:0 0 30px; font-size:clamp(15px,2.4vw,17px); color:rgba(255,255,255,0.82);">BLACK WEEK-Angebot – nur bis 30.11.2026. Fordern Sie jetzt Ihr unverbindliches Angebot an.</p>
+      <p style="margin:0 0 30px; font-size:clamp(15px,2.4vw,17px); color:rgba(255,255,255,0.82);">Benefit-Aktion – nur bis 17.12.2026. Fordern Sie jetzt Ihr unverbindliches Angebot an.</p>
       <div style="display:flex; gap:14px; justify-content:center; flex-wrap:wrap;">
         <a href="anfrage/" style="display:inline-flex; align-items:center; gap:10px; text-decoration:none; background:var(--sk-mint); color:#fff; font-weight:800; font-size:16px; padding:16px 32px; border-radius:10px;" style-hover="background:var(--sk-mint-600);"><i class="fa-solid fa-paper-plane"></i> Jetzt Angebot anfragen</a>
         <a href="tel:+4920183148314" style="display:inline-flex; align-items:center; gap:10px; text-decoration:none; background:transparent; color:#fff; border:1px solid rgba(255,255,255,0.5); font-weight:700; font-size:16px; padding:16px 28px; border-radius:10px;" style-hover="background:rgba(255,255,255,0.1);"><i class="fa-solid fa-phone"></i> 0201 83 14 83 14</a>
@@ -735,11 +736,11 @@ try{window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:'view_con
         <p style="margin:0 0 12px;">Abgebildete Sonderausstattungen sind im Angebot nicht unbedingt berücksichtigt. Alle Angaben basieren auf den Merkmalen des deutschen Marktes. Irrtum, Änderung und Zwischenverkauf vorbehalten. Angebot gültig, nur solange der Vorrat reicht.</p>
 
         <p style="margin:0 0 4px; color:#B9C4BF; font-weight:700;">Fahrzeugpreis</p>
-        <p style="margin:0 0 12px;">SEAT Ibiza Style 1.0 MPI 59 kW (80 PS) 5-Gang Schaltgetriebe · Lackierung Weiß · Ausstattung Stoff „Aurora". Fahrzeugpreis ab Werk (inkl. MwSt.): <strong style="color:#fff;">21.150,00 €</strong>. Die Kosten für Überführung in Höhe von 990,00 € (reduziert, regulär 1.290,00 €) werden separat berechnet. Alle Preise inklusive der Mehrwertsteuer in Höhe von 19 %. Irrtum, Änderung und Zwischenverkauf vorbehalten.</p>
+        <p style="margin:0 0 12px;">SEAT Ibiza Style 1.0 MPI 59 kW (80 PS) 5-Gang Schaltgetriebe · Lackierung Weiß · Ausstattung Stoff „Aurora". Fahrzeugpreis ab Werk (inkl. MwSt.): <strong style="color:#fff;">21.150,00 €</strong>. Die Kosten für Überführung in Höhe von 1.190,00 € (reduziert, regulär 1.730,00 €) (reduziert, regulär 1.290,00 €) werden separat berechnet. Alle Preise inklusive der Mehrwertsteuer in Höhe von 19 %. Irrtum, Änderung und Zwischenverkauf vorbehalten.</p>
 
         <p style="margin:0 0 4px; color:#B9C4BF; font-weight:700;">Leasingangebot</p>
-        <p style="margin:0 0 12px;">¹ Ein unverbindliches Privatleasing-Angebot der SEAT Leasing, Zweigniederlassung der Volkswagen Leasing GmbH, Gifhorner Straße 57, 38112 Braunschweig, vermittelt durch die AS Automobile Essen GmbH als ungebundener Vermittler. Kalkulationsbasis 21.150,00 €. Einmalige Leasing-Sonderzahlung 2.500,00 € (11,82 %), monatliche Leasing-Rate ohne Dienstleistungen <strong style="color:#fff;">99,00 €</strong>, Laufzeit 48 Monate, jährliche Fahrleistung 10.000 km, ohne Gebrauchtwagenabrechnung. Mehrkilometer 7,02 ct, Minderkilometer 3,09 ct, jeweils 2.500 km berechnungsfrei. Leasing-Gesamtbetrag 7.252,00 €. Alle Preise inklusive der Mehrwertsteuer in Höhe von 19 %. Bonität vorausgesetzt. Angebot gültig bis 30.11.2026, solange der Vorrat reicht. Für Verbraucher besteht ein gesetzliches Widerrufsrecht.</p>
-        <p style="margin:0 0 12px;">² Rate für CUPRA- &amp; SEAT-Fahrer: 48 monatliche Raten à 85,00 € statt 99,00 € bei sonst gleichen Konditionen (Leasing-Sonderzahlung 2.500,00 €, Laufzeit 48 Monate, jährliche Fahrleistung 10.000 km, zzgl. Überführungskosten 990,00 €; Leasing-Gesamtbetrag 6.580,00 €). Voraussetzung: Auf den Leasingnehmer ist ein CUPRA oder SEAT zugelassen, der sich seit mindestens 6 Monaten in seinem Besitz befindet. BLACK WEEK-Angebot, gültig bis 30.11.2026 bzw. solange der Vorrat reicht.</p>
+        <p style="margin:0 0 12px;">¹ Ein unverbindliches Privatleasing-Angebot der SEAT Leasing, Zweigniederlassung der Volkswagen Leasing GmbH, Gifhorner Straße 57, 38112 Braunschweig, vermittelt durch die AS Automobile Essen GmbH als ungebundener Vermittler. Kalkulationsbasis 21.150,00 €. Einmalige Leasing-Sonderzahlung 2.500,00 € (11,82 %), monatliche Leasing-Rate ohne Dienstleistungen <strong style="color:#fff;">99,00 €</strong>, Laufzeit 48 Monate, jährliche Fahrleistung 10.000 km, ohne Gebrauchtwagenabrechnung. Mehrkilometer 7,02 ct, Minderkilometer 3,09 ct, jeweils 2.500 km berechnungsfrei. Leasing-Gesamtbetrag 7.252,00 €. Alle Preise inklusive der Mehrwertsteuer in Höhe von 19 %. Bonität vorausgesetzt. Angebot gültig bis 17.12.2026, solange der Vorrat reicht. Für Verbraucher besteht ein gesetzliches Widerrufsrecht.</p>
+        <p style="margin:0 0 12px;">² Rate für CUPRA- &amp; SEAT-Fahrer: 48 monatliche Raten à 85,00 € statt 99,00 € bei sonst gleichen Konditionen (Leasing-Sonderzahlung 2.500,00 €, Laufzeit 48 Monate, jährliche Fahrleistung 10.000 km, zzgl. Überführungskosten 1.190,00 €; Leasing-Gesamtbetrag 6.580,00 €). Voraussetzung: Auf den Leasingnehmer ist ein CUPRA oder SEAT zugelassen, der sich seit mindestens 6 Monaten in seinem Besitz befindet. Benefit-Aktion, gültig bis 17.12.2026 bzw. solange der Vorrat reicht.</p>
         <p style="margin:0 0 12px;">⁴ Die angegebenen Raten gelten für die beschriebene Konfiguration. Bei individueller Konfiguration (z. B. andere Farbe, Ausstattung oder Extras) berechnen wir Ihnen gerne ein persönliches Angebot; die Rate kann sich dadurch ändern.</p>
 
         <p style="margin:0 0 4px; color:#B9C4BF; font-weight:700;">Information zu Verbrauchswerten</p>
@@ -754,7 +755,7 @@ try{window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:'view_con
   <!-- Mobile sticky action bar -->
   <div class="sk-mobilebar">
     <div style="display:flex; flex-direction:column; line-height:1.2; min-width:0;">
-      <span style="font-size:11px; font-weight:800; letter-spacing:.08em; text-transform:uppercase; color:var(--sk-mint-600);">Black Week</span>
+      <span style="font-size:11px; font-weight:800; letter-spacing:.08em; text-transform:uppercase; color:var(--sk-mint-600);">Benefit-Aktion</span>
       <span style="font-size:19px; font-weight:800; color:var(--sk-green); letter-spacing:-.02em;">99&nbsp;€<span style="font-size:11px; font-weight:700; color:#6B776F;"> mtl.</span></span>
       <span style="font-size:10px; color:#8A968F; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">2.500 € Sonderz. · 85 € für CUPRA/SEAT²</span>
     </div>
@@ -766,7 +767,7 @@ try{window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:'view_con
 <script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;: {&quot;width&quot;: 1140, &quot;height&quot;: 900}}">
 class Component extends DCLogic {
   state = {
-    anzahlung: 1990, laufzeit: 24, km: 10000,
+    anzahlung: 2500, laufzeit: 48, km: 10000,
     mode: 'leasing',                 // 'leasing' | 'finanzierung' | 'kauf'
     activeImg: 'img/ibiza-hafen.webp',
     color: 'Weiß',
@@ -800,6 +801,7 @@ class Component extends DCLogic {
     for (let k = 0; k < total; k++) {
       dots.push({ cls: k === idx ? 'on' : '', onClick: () => { const el = document.querySelector('.sk-carousel'); if (el) el.scrollTo({ left: el.clientWidth * k, behavior: 'smooth' }); this.setState({ imgIdx: k }); } });
     }
+    const goImg = (k) => () => { const el = document.querySelector('.sk-carousel'); if (el) el.scrollTo({ left: el.clientWidth * k, behavior: 'smooth' }); this.setState({ imgIdx: k }); };
     const onCarouselScroll = (e) => { const el = e.target; const k = Math.round(el.scrollLeft / el.clientWidth); if (k !== (this.state.imgIdx || 0)) this.setState({ imgIdx: k }); };
 
     const isLeasing = s.mode === 'leasing';
@@ -846,7 +848,7 @@ class Component extends DCLogic {
 
       // gallery
       imgCounter: (idx + 1) + '/' + total,
-      dots,
+      dots, thumbA: goImg(1), thumbB: goImg(2), thumbACls: idx === 1 ? 'on' : '', thumbBCls: idx === 2 ? 'on' : '',
       onCarouselScroll,
       activeImg: s.activeImg,
       setImg0: pickImg('img/ibiza-hafen.webp'),

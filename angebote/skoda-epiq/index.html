@@ -141,7 +141,7 @@ try{window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:'view_con
     .sk-facts   { grid-template-columns: repeat(3, 1fr); }
     .sk-haus3   { grid-template-columns: 1fr 1fr; }
     .sk-map iframe { min-height: 300px; }
-    .sk-navcta { display: none; }
+    .sk-navcta { font-size:13px !important; padding:9px 12px !important; }
   }
   .sk-stickyhead { position:sticky; top:0; z-index:50; }
   @media (max-width: 600px) {
@@ -154,6 +154,7 @@ try{window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:'view_con
     .sk-stickyhead { display: contents; }
     .sk-annbar { position: sticky; top:0; z-index:51; }
     .sk-hidesm  { display: none !important; }
+    .sk-navcta  { display: none !important; }
     .sk-page    { padding-bottom: 74px; }
     .sk-mobilebar { display: flex; align-items: center; justify-content: space-between; gap: 12px; position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; background: #fff; border-top: 1px solid #E7ECE9; padding: 10px 14px; box-shadow: 0 -6px 20px rgba(0,0,0,0.10); }
   }
@@ -191,6 +192,16 @@ try{window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:'view_con
     .sk-herowrap .sk-cwrap { border-radius:20px; overflow:hidden; box-shadow:0 24px 60px rgba(32,31,30,0.18); position:sticky; top:130px; }
     .sk-herowrap .sk-carousel > img { aspect-ratio:4/3; max-height:none; }
     .sk-heroinfo { padding:0 !important; }
+  }
+  .sk-herothumbs { display:none; }
+  @media (min-width:921px){
+    .sk-heroleft { position:sticky; top:130px; }
+    .sk-herowrap .sk-cwrap { position:relative !important; top:auto !important; }
+    .sk-herothumbs { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:14px; }
+    .sk-herothumbs button { padding:0; border:0; cursor:pointer; border-radius:14px; overflow:hidden; aspect-ratio:16/10; background:#000; box-shadow:0 10px 28px rgba(32,31,30,0.14); outline:2px solid transparent; outline-offset:3px; transition:transform .2s ease, outline-color .2s ease; }
+    .sk-herothumbs button:hover { transform:translateY(-2px); }
+    .sk-herothumbs button.on { outline-color:var(--sk-mint); }
+    .sk-herothumbs img { width:100%; height:100%; object-fit:cover; display:block; }
   }
   .sk-specbadges { display:flex; flex-wrap:wrap; gap:8px; }
   .sk-sb { display:inline-flex; align-items:center; gap:7px; font-size:13px; font-weight:600; color:var(--sk-ink); background:var(--sk-paper); border:1px solid #E1E8E4; padding:8px 13px; border-radius:10px; }
@@ -231,7 +242,7 @@ try{window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:'view_con
   <!-- Sticky-Kopf: Aktionsleiste + Header zusammen -->
   <div class="sk-stickyhead">
   <!-- Announcement -->
-  <div class="sk-annbar" style="background:#000; color:var(--sk-mint); font-size:13px; font-weight:600; letter-spacing:.03em; text-align:center; padding:9px 16px; line-height:1.4;"> <strong style="color:var(--sk-mint); letter-spacing:.1em;">BLACK WEEK</strong> · Der neue Škoda Epiq · 129 € mtl. · bis zu 6.000 € E-Auto-Förderung · <span style="color:#fff">nur bis 30.11.2026</span>
+  <div class="sk-annbar" style="background:#000; color:var(--sk-mint); font-size:13px; font-weight:600; letter-spacing:.03em; text-align:center; padding:9px 16px; line-height:1.4;"> <strong style="color:var(--sk-mint); letter-spacing:.1em;">BENEFIT-AKTION</strong> · Der neue Škoda Epiq · 129 € mtl. · bis zu 6.000 € E-Auto-Förderung · <span style="color:#fff">nur bis 17.12.2026</span>
   </div>
 
   <!-- Header -->
@@ -254,6 +265,7 @@ try{window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:'view_con
 
   <!-- Hero -->
   <div class="sk-herowrap">
+  <div class="sk-heroleft">
   <section class="sk-cwrap">
     <div class="sk-carousel" onScroll="{{ onCarouselScroll }}">
       <img fetchpriority="high" decoding="async" src="img/epiq-heck.webp" alt="Škoda Epiq Heckansicht" />
@@ -277,35 +289,28 @@ try{window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:'view_con
       </sc-for>
     </div>
   </section>
+  <div class="sk-herothumbs"><button type="button" onClick="{{ thumbA }}" class="{{ thumbACls }}" aria-label="Foto 2"><img loading="lazy" decoding="async" src="img/epiq-studio.webp" alt="Škoda Epiq Front" /></button><button type="button" onClick="{{ thumbB }}" class="{{ thumbBCls }}" aria-label="Foto 3"><img loading="lazy" decoding="async" src="img/epiq-fahrt.webp" alt="Škoda Epiq in Fahrt" /></button></div>
+  </div>
 
   <section class="sk-container sk-heroinfo" style="padding-top:clamp(22px,4vw,34px); padding-bottom:6px;">
     <h1 style="margin:0; font-size:clamp(26px,5vw,40px); line-height:1.05; letter-spacing:-.02em; font-weight:800;">Der neue Škoda Epiq</h1>
     <p style="margin:10px 0 0; font-size:clamp(15px,2.4vw,18px); color:#5B6863; font-weight:500;">Vollelektrisch · 99 kW (135 PS) · 38,5 kWh Batterie · Marble-Grau.</p>
 
-    <div style="background:#0E3A2F; color:#fff; border-radius:18px; padding:clamp(20px,3vw,26px); margin:20px 0 18px; box-shadow:0 18px 40px rgba(0,0,0,0.22);">
-      <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-bottom:6px;">
-        <span style="font-size:13px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:rgba(255,255,255,0.7);">Monatliche Rate</span>
-        <span style="display:inline-flex; align-items:center; gap:6px; font-size:12px; font-weight:800; letter-spacing:.08em; text-transform:uppercase; background:#000; color:#fff; border:1px solid rgba(255,255,255,0.25); padding:5px 11px; border-radius:999px;"><i class="fa-solid fa-tag" style="color:#78FAAF;"></i> Black Week · bis 30.11.</span>
-      </div>
-      <div style="display:flex; align-items:baseline; gap:10px; line-height:1;">
-        <span style="font-size:clamp(64px,10vw,92px); font-weight:800; letter-spacing:-.04em; color:#78FAAF;">129&nbsp;€</span>
+    <div style="position:relative; background:linear-gradient(165deg, #26262A 0%, #18181B 100%); color:#fff; border-radius:20px; border:1px solid rgba(255,255,255,0.08); padding:clamp(20px,3vw,26px); margin:20px 0 18px; box-shadow:0 22px 48px rgba(0,0,0,0.26);"><div style="position:absolute; top:-14px; right:18px; transform:rotate(3deg); background:#FFD500; color:#111; border-radius:12px; padding:9px 14px; box-shadow:0 10px 24px rgba(0,0,0,0.28); text-align:center; line-height:1.15; z-index:2;"><div style="font-size:12px; font-weight:900; letter-spacing:.14em; text-transform:uppercase;">Benefit-Aktion</div><div style="font-size:12px; font-weight:700; margin-top:3px;">Lieferzeit nur 6 Monate</div><div style="font-size:11px; font-weight:700; opacity:.8; margin-top:2px;">nur bis 17.12.2026</div></div>
+      <span style="display:inline-block; background:#fff; color:#111; border-radius:0; padding:6px 10px; font-size:11px; font-weight:900; letter-spacing:.14em; text-transform:uppercase; line-height:1;">Privat-Leasing</span>
+      <div style="margin-top:16px; font-size:12px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:rgba(255,255,255,0.62);">Monatliche Rate</div>
+      <div style="display:flex; align-items:baseline; gap:10px; line-height:1; margin-top:4px;">
+        <span style="font-size:clamp(64px,10vw,92px); font-weight:800; letter-spacing:-.04em; color:var(--sk-mint);">129&nbsp;€</span>
         <span style="font-size:clamp(18px,2.6vw,22px); font-weight:800; color:#fff;">mtl.¹</span>
       </div>
-      <div style="margin-top:8px; font-size:14px; color:rgba(255,255,255,0.75);">36 Monate · 10.000 km/Jahr · inkl. MwSt.</div>
-      <div style="margin-top:16px; padding-top:14px; border-top:1px solid rgba(255,255,255,0.16); display:flex; align-items:flex-start; justify-content:space-between; gap:14px; flex-wrap:wrap;">
-        <div>
-          <div style="font-size:13px; color:rgba(255,255,255,0.7);">Sonderzahlung</div>
-          <div style="font-size:20px; font-weight:800;">6.000&nbsp;€</div>
-          <a href="#foerderung" style="display:inline-flex; align-items:center; gap:7px; margin-top:4px; font-size:14px; font-weight:800; color:#78FAAF; text-decoration:none;" style-hover="text-decoration:underline;"><i class="fa-solid fa-hand-holding-dollar"></i> Jetzt als E-Auto-Förderung sichern³</a>
-        </div>
-        <div style="text-align:right;">
-          <div style="font-size:13px; color:rgba(255,255,255,0.7);">zzgl. Überführung</div>
-          <div style="font-size:20px; font-weight:800;">990&nbsp;€</div>
-        </div>
-      </div>
+      <div style="margin-top:8px; font-size:14px; color:rgba(255,255,255,0.62);">inkl. MwSt. · zzgl. Überführung <strong style="color:#fff;">1.190&nbsp;€</strong> <s style="opacity:.7;">1.730 €</s></div>
+      <ul style="list-style:none; margin:14px 0 0; padding:0; border-top:1px solid rgba(255,255,255,0.09);"><li style="display:flex; align-items:center; gap:11px; padding:9px 0; border-bottom:1px solid rgba(255,255,255,0.09);"><i class="fa-solid fa-circle-check" style="color:var(--sk-mint); font-size:16px; flex:none; width:18px; text-align:center;"></i><span style="flex:1; font-size:14px; color:rgba(255,255,255,0.62);">Laufzeit</span><strong style="font-size:15px; font-weight:800; white-space:nowrap;">36 Monate</strong></li><li style="display:flex; align-items:center; gap:11px; padding:9px 0; border-bottom:1px solid rgba(255,255,255,0.09);"><i class="fa-solid fa-circle-check" style="color:var(--sk-mint); font-size:16px; flex:none; width:18px; text-align:center;"></i><span style="flex:1; font-size:14px; color:rgba(255,255,255,0.62);">Laufleistung</span><strong style="font-size:15px; font-weight:800; white-space:nowrap;">10.000 km/Jahr</strong></li><li style="display:flex; align-items:center; gap:11px; padding:9px 0; border-bottom:1px solid rgba(255,255,255,0.09);"><i class="fa-solid fa-circle-check" style="color:var(--sk-mint); font-size:16px; flex:none; width:18px; text-align:center;"></i><span style="flex:1; font-size:14px; color:rgba(255,255,255,0.62);">Lieferzeit</span><strong style="font-size:15px; font-weight:800; white-space:nowrap;">6 Monate</strong></li><li style="display:flex; align-items:center; gap:11px; padding:9px 0; border-bottom:1px solid rgba(255,255,255,0.09);"><i class="fa-solid fa-plug-circle-bolt" style="color:var(--sk-mint); font-size:16px; flex:none; width:18px; text-align:center;"></i><span style="flex:1; font-size:14px; color:rgba(255,255,255,0.62);">E-Auto-Prämie³</span><strong style="font-size:15px; font-weight:800; white-space:nowrap;">bis zu 6.000&nbsp;€</strong></li></ul>
+      
+      <div style="margin-top:16px; padding-top:14px; border-top:1px solid rgba(255,255,255,0.12); display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;"><span style="font-size:12px; font-weight:600; color:rgba(255,255,255,0.62);">Ein Leasing-Angebot der</span><img loading="lazy" decoding="async" src="img/logo-as-quer-white.webp" alt="AS Automobile · SEAT · CUPRA · Škoda" style="height:30px; width:auto; display:block;" /></div>
     </div>
     <div style="display:flex; flex-wrap:wrap; gap:9px 18px; font-size:14px; font-weight:600; color:var(--sk-ink); margin-bottom:9px;"><span style="display:inline-flex; align-items:center; gap:7px;"><i class="fa-solid fa-plug" style="color:var(--sk-green);"></i> 100 % elektrisch</span><span style="display:inline-flex; align-items:center; gap:7px;"><i class="fa-solid fa-bolt" style="color:var(--sk-green);"></i> 135 PS</span><span style="display:inline-flex; align-items:center; gap:7px;"><i class="fa-solid fa-battery-three-quarters" style="color:var(--sk-green);"></i> 38,5 kWh</span><span style="display:inline-flex; align-items:center; gap:7px;"><i class="fa-solid fa-palette" style="color:var(--sk-green);"></i> Marble-Grau</span><span style="display:inline-flex; align-items:center; gap:7px;"><i class="fa-solid fa-charging-station" style="color:var(--sk-green);"></i> 11 kW AC-Laden</span></div>
     <div style="display:flex; flex-wrap:wrap; gap:9px 18px; font-size:13px; color:#6B776F; padding-top:9px; border-top:1px solid #EDF1EF; max-width:640px;"><span style="display:inline-flex; align-items:center; gap:7px;"><i class="fa-solid fa-user" style="color:#8A968F;"></i> Privatkunden-Angebot</span><span style="display:inline-flex; align-items:center; gap:7px;"><i class="fa-solid fa-car" style="color:#8A968F;"></i> Neuwagen · Modelljahr 2027</span></div>
+    <div style="margin-top:14px; display:flex; gap:12px; align-items:flex-start; background:#F5F4F3; border-radius:12px; padding:12px 14px; max-width:640px;"><i class="fa-solid fa-sliders" style="color:var(--sk-mint); font-size:18px; margin-top:3px; flex:none;"></i><div style="font-size:13px; line-height:1.5; color:#333;"><strong style="color:var(--sk-ink);">Individuell konfigurierbar.</strong> Farbe, Ausstattung und Motorisierung stellen wir gern nach Ihren Wünschen zusammen.</div></div>
     
 
     <div style="display:flex; gap:12px; flex-wrap:wrap; margin-top:22px;">
@@ -464,8 +469,11 @@ try{window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:'view_con
   </section>
 
   <!-- Leasing-Angebot (feste Konditionen) -->
-  <section style="background:linear-gradient(160deg, var(--sk-green) 0%, var(--sk-green-700) 100%); color:#fff;">
-    <div class="sk-container sk-sect" style="text-align:center;">
+  <section style="position:relative; overflow:hidden; background:var(--sk-green-700); color:#fff;">
+    <div aria-hidden="true" style="position:absolute; inset:0; background:url('img/epiq-fahrt.webp') center 55%/cover no-repeat; filter:saturate(.8);"></div>
+    <div aria-hidden="true" style="position:absolute; inset:0; background:linear-gradient(160deg, var(--sk-green) 0%, var(--sk-green-700) 100%); opacity:.78;"></div>
+    <div aria-hidden="true" style="position:absolute; inset:0; background:radial-gradient(ellipse at 50% 45%, rgba(0,0,0,0) 0%, rgba(0,0,0,.45) 100%);"></div>
+    <div class="sk-container sk-sect" style="position:relative; text-align:center;">
       <div style="display:inline-flex; align-items:center; gap:10px; font-size:13px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--sk-mint); margin-bottom:12px;"><span style="width:26px; height:2px; background:var(--sk-mint);"></span> Ihr Leasing-Angebot <span style="width:26px; height:2px; background:var(--sk-mint);"></span></div>
       <h2 style="margin:0; font-size:clamp(24px,4vw,32px); font-weight:800; letter-spacing:-.02em;">Škoda Epiq Essence im Privat-Leasing</h2>
       <div style="display:inline-flex; align-items:center; gap:8px; margin-top:14px; background:rgba(255,255,255,0.12); border:1px solid rgba(255,255,255,0.22); border-radius:999px; padding:7px 16px; font-size:13px; font-weight:700;"><i class="fa-solid fa-bolt" style="color:var(--sk-mint);"></i> 100 % elektrisch · Kfz-steuerbefreit²</div>
@@ -473,11 +481,11 @@ try{window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:'view_con
         <span style="font-size:clamp(58px,11vw,88px); font-weight:800; letter-spacing:-.03em; color:var(--sk-mint); line-height:1;">129&nbsp;€</span>
         <span style="font-size:clamp(17px,3vw,22px); font-weight:800; color:var(--sk-mint);">mtl.*</span>
       </div>
-      <p style="margin:0 0 28px; font-size:14px; color:rgba(255,255,255,0.72);">Sonderzahlung 6.000&nbsp;€ — <a href="#foerderung" style="color:var(--sk-mint); font-weight:700; text-decoration:none;">als E-Auto-Förderung sichern³</a> · 36 Monate · 10.000 km/Jahr</p>
+      <p style="margin:0 0 28px; font-size:14px; color:rgba(255,255,255,0.72);">Sonderzahlung 6.000&nbsp;€ übernimmt der Staat³ — <a href="#praemie" style="color:var(--sk-mint); font-weight:700; text-decoration:none;">Ihr Eigenanteil: 0 €</a> · 36 Monate · 10.000 km/Jahr</p>
       <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px; max-width:720px; margin:0 auto 30px;">
         <div style="background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.14); border-radius:12px; padding:14px 10px;"><div style="font-size:12px; color:rgba(255,255,255,0.65); margin-bottom:4px;">Laufzeit</div><div style="font-weight:800; font-size:17px;">36 Monate</div></div>
         <div style="background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.14); border-radius:12px; padding:14px 10px;"><div style="font-size:12px; color:rgba(255,255,255,0.65); margin-bottom:4px;">Fahrleistung</div><div style="font-weight:800; font-size:17px;">10.000 km/Jahr</div></div>
-        <div style="background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.14); border-radius:12px; padding:14px 10px;"><div style="font-size:12px; color:rgba(255,255,255,0.65); margin-bottom:4px;">Sonderzahlung</div><div style="font-weight:800; font-size:17px;">6.000 €</div><a href="#foerderung" style="display:block; margin-top:4px; font-size:12px; font-weight:800; color:var(--sk-mint); text-decoration:none;">als E-Auto-Förderung sichern³</a></div>
+        <div style="background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.14); border-radius:12px; padding:14px 10px;"><div style="font-size:12px; color:rgba(255,255,255,0.65); margin-bottom:4px;">Eigenanteil Sonderzahlung</div><div style="font-weight:800; font-size:17px;">0 €</div><a href="#praemie" style="display:block; margin-top:4px; font-size:12px; font-weight:800; color:var(--sk-mint); text-decoration:none;">6.000 € zahlt der Staat³</a></div>
         <div style="background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.14); border-radius:12px; padding:14px 10px;"><div style="font-size:12px; color:rgba(255,255,255,0.65); margin-bottom:4px;">Gesamtbetrag</div><div style="font-weight:800; font-size:17px;">10.644 €</div></div>
       </div>
       <a href="{{ anfrageHref }}" style="display:inline-flex; align-items:center; gap:10px; text-decoration:none; background:var(--sk-mint); color:var(--sk-green); font-weight:800; font-size:17px; padding:17px 36px; border-radius:10px;" style-hover="background:var(--sk-mint-600);"><i class="fa-solid fa-paper-plane"></i> Jetzt Angebot anfragen</a>
@@ -500,7 +508,25 @@ try{window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:'view_con
           <div style="background:#fff; border:1px solid #CDEFD9; border-radius:16px; padding:22px; text-align:left;"><div style="width:40px; height:40px; border-radius:10px; background:#0E3A2F; color:#78FAAF; display:grid; place-items:center; font-weight:800; font-size:17px; margin-bottom:12px;">3</div><div style="font-weight:800; font-size:17px; margin-bottom:6px;">Bis zu 6.000 € zurück</div><p style="margin:0; font-size:14px; color:#5B6863; line-height:1.6;">Der Zuschuss richtet sich nach Ihrem zu versteuernden Haushaltseinkommen und der Anzahl der Kinder unter 18 Jahren.</p></div>
         </div>
       </div>
-      <p style="margin:22px 0 0; font-size:12px; color:#6B776F; line-height:1.6;">³ Die Höhe der Förderung ist einkommensabhängig; Beantragung, Prüfung der Voraussetzungen und Auszahlung erfolgen eigenverantwortlich durch den Kunden. Infos: <a href="https://www.bundesumweltministerium.de/" target="_blank" rel="noopener" style="color:#0E3A2F; font-weight:600;">bundesumweltministerium.de</a></p>
+      <div id="praemie" style="margin-top:26px; background:#fff; border:1px solid #F3D3DC; border-radius:18px; padding:clamp(18px,3vw,26px);">
+        <div style="display:flex; align-items:center; gap:12px; margin-bottom:8px;"><span style="width:40px; height:40px; border-radius:10px; background:#000; color:#FF2B62; display:grid; place-items:center; font-size:18px; flex:none;"><i class="fa-solid fa-calculator"></i></span><h3 style="margin:0; font-size:clamp(20px,3vw,26px); font-weight:800; letter-spacing:-.02em;">Jetzt E-Auto-Prämie berechnen</h3></div>
+        <p style="margin:0 0 16px; font-size:14px; color:#4A4A4A; line-height:1.6;">Sie sind sich nicht sicher, wie hoch Ihre Prämie ausfällt? Zwei Angaben genügen: Ihre Prämie nach der Fördertabelle des Bundesumweltministeriums wird zu Ihrer Sonderzahlung – der Staat übernimmt sie, Sie zahlen keinen eigenen Anteil. Die Rate passt sich entsprechend an (je 1.000 € weniger Sonderzahlung +20 € mtl.).</p>
+        <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr)); gap:14px;">
+          <label><span style="display:block; font-size:12px; font-weight:800; letter-spacing:.06em; text-transform:uppercase; color:#5B5B5B; margin-bottom:6px;">Zu versteuerndes Haushaltseinkommen / Jahr</span><select value="{{ einkommen }}" onChange="{{ onEinkommen }}" style="width:100%; font:inherit; font-size:15px; padding:12px 14px; border:1.5px solid #E1E1E1; border-radius:10px; background:#fff; color:#111;"><option value="bis45">bis 45.000 €</option><option value="bis60">45.001 – 60.000 €</option><option value="bis80">60.001 – 80.000 €</option><option value="bis85">80.001 – 85.000 €</option><option value="bis90">85.001 – 90.000 €</option><option value="ueber90">über 90.000 €</option></select></label>
+          <label><span style="display:block; font-size:12px; font-weight:800; letter-spacing:.06em; text-transform:uppercase; color:#5B5B5B; margin-bottom:6px;">Kinder unter 18 im Haushalt</span><select value="{{ kinder }}" onChange="{{ onKinder }}" style="width:100%; font:inherit; font-size:15px; padding:12px 14px; border:1.5px solid #E1E1E1; border-radius:10px; background:#fff; color:#111;"><option value="0">keine</option><option value="1">1 Kind</option><option value="2">2 oder mehr</option></select></label>
+        </div>
+        <sc-if value="{{ praemieOk }}" hint-placeholder-val="{{ true }}">
+          <div style="margin-top:16px; display:flex; flex-wrap:wrap; gap:14px 28px; align-items:baseline; background:#000; color:#fff; border-radius:14px; padding:16px 18px;">
+            <div><div style="font-size:12px; color:rgba(255,255,255,0.7);">Ihre E-Auto-Prämie³ = Ihre Sonderzahlung</div><div style="font-size:32px; font-weight:800; color:#FF2B62; letter-spacing:-.03em; line-height:1.1;">{{ praemieFmt }} €</div></div><div><div style="font-size:12px; color:rgba(255,255,255,0.7);">Ihr Eigenanteil</div><div style="font-size:28px; font-weight:800; line-height:1.1;">0 €</div></div><div><div style="font-size:12px; color:rgba(255,255,255,0.7);">Ihre Leasingrate</div><div style="font-size:28px; font-weight:800; line-height:1.1;">{{ persRateFmt }} € <span style="font-size:13px; font-weight:700;">mtl.¹</span></div></div><a href="{{ anfrageHref }}" style="margin-left:auto; display:inline-flex; align-items:center; gap:9px; text-decoration:none; background:#FF2B62; color:#000; font-weight:800; font-size:15px; padding:13px 20px; border-radius:10px;"><i class="fa-solid fa-paper-plane"></i> Mit diesen Angaben anfragen</a>
+          </div>
+        </sc-if>
+        <sc-if value="{{ praemieNone }}" hint-placeholder-val="{{ false }}">
+          <div style="margin-top:16px; background:#F5F4F3; border-radius:14px; padding:14px 18px; font-size:14px; color:#333; line-height:1.5;">Mit diesen Angaben ist nach der aktuellen Tabelle <strong>keine Förderung</strong> vorgesehen. Sprechen Sie uns trotzdem an – wir prüfen Ihre Situation gern persönlich.</div>
+        </sc-if>
+        <p style="margin:12px 0 0; font-size:11px; color:#8A8A8A; line-height:1.55;">Vorläufig und unverbindlich. Maßgeblich ist der Durchschnitt des zu versteuernden Einkommens aus den letzten beiden Steuerbescheiden; Antrag durch den Kunden beim BAFA innerhalb von 12 Monaten nach Erstzulassung, Haltedauer 36 Monate. Nur für Privatpersonen.</p>
+      </div>
+
+      <p style="margin:22px 0 0; font-size:12px; color:#6B776F; line-height:1.6;">³ Die Höhe der Förderung richtet sich nach der Fördertabelle des Bundes (Haushaltseinkommen, Kinder unter 18) und ist individuell – bis zu 6.000 € sind nicht garantiert; Beantragung, Prüfung der Voraussetzungen und Auszahlung erfolgen eigenverantwortlich durch den Kunden. Infos: <a href="https://www.bundesumweltministerium.de/" target="_blank" rel="noopener" style="color:#0E3A2F; font-weight:600;">bundesumweltministerium.de</a></p>
     </div>
   </section>
 
@@ -519,12 +545,13 @@ try{window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:'view_con
         <div style="font-weight:800; font-size:14px; letter-spacing:.06em; text-transform:uppercase; color:var(--sk-green); margin:22px 0 10px;">Preisübersicht</div>
         <div style="display:flex; justify-content:space-between; padding:9px 0; border-bottom:1px solid #EEF2F0;"><span style="color:#4A564F;">Fahrzeugpreis</span><strong>27.900,00 €</strong></div>
         
-        <div style="display:flex; justify-content:space-between; padding:9px 0; border-bottom:1px solid #EEF2F0;"><span style="color:#4A564F;">Leasing-Sonderzahlung<br><a href="#foerderung" style="font-size:12px; font-weight:700; color:#0E3A2F; text-decoration:none;">als E-Auto-Förderung sichern³</a></span><strong>6.000 €</strong></div>
+        <div style="display:flex; justify-content:space-between; padding:9px 0; border-bottom:1px solid #EEF2F0;"><span style="color:#4A564F;">Leasing-Sonderzahlung<br><a href="#praemie" style="font-size:12px; font-weight:700; color:#9F1E41; text-decoration:none;">entspricht Ihrer E-Auto-Prämie³ – Ihr Eigenanteil 0 €</a></span><strong>6.000 €</strong></div>
         <div style="display:flex; justify-content:space-between; padding:9px 0; border-bottom:1px solid #EEF2F0;"><span style="color:#4A564F;">Überführungskosten</span><strong>990 €</strong></div>
 
         <div style="font-weight:800; font-size:14px; letter-spacing:.06em; text-transform:uppercase; color:var(--sk-green); margin:22px 0 10px;">Allgemeine Daten</div>
         <div style="display:flex; justify-content:space-between; padding:9px 0; border-bottom:1px solid #EEF2F0;"><span style="color:#4A564F;">Laufzeit</span><strong>36 Monate</strong></div>
         <div style="display:flex; justify-content:space-between; padding:9px 0; border-bottom:1px solid #EEF2F0;"><span style="color:#4A564F;">Jährliche Fahrleistung</span><strong>10.000 km</strong></div>
+        <div style="display:flex; justify-content:space-between; padding:9px 0; border-bottom:1px solid #EFEFEF;"><span style="color:#4A4A4A;">Lieferzeit</span><strong>nur 6 Monate</strong></div>
         <div style="display:flex; justify-content:space-between; padding:9px 0;"><span style="color:#4A564F;">Leasing-Gesamtbetrag (36 Raten + Sonderzahlung)</span><strong>10.644 €</strong></div>
 
         <a href="{{ anfrageHref }}" style="display:inline-flex; align-items:center; justify-content:center; gap:9px; width:100%; box-sizing:border-box; margin-top:22px; text-decoration:none; background:var(--sk-mint); color:var(--sk-green); font-weight:800; box-shadow:0 8px 22px rgba(0,0,0,0.22); font-size:15px; padding:15px; border-radius:10px;" style-hover="background:var(--sk-mint-600);"><i class="fa-solid fa-paper-plane"></i> Jetzt Angebot anfragen</a>
@@ -750,15 +777,15 @@ try{window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:'view_con
     <div style="border-top:1px solid rgba(255,255,255,0.1);">
       <div class="sk-container" style="padding-top:18px; padding-bottom:18px; font-size:11px; line-height:1.7; color:#7C8C84;">
         <p style="margin:0 0 4px; color:#B9C4BF; font-weight:700;">Allgemeine Informationen &amp; Hinweise</p>
-        <p style="margin:0 0 12px;">Abbildung zeigt Sonderausstattungen gegen Mehrpreis. Alle Angaben basieren auf den Merkmalen des deutschen Marktes. Irrtum, Änderung und Zwischenverkauf vorbehalten. BLACK WEEK-Angebot, gültig bis 30.11.2026 bzw. solange der Vorrat reicht.</p>
+        <p style="margin:0 0 12px;">Abbildung zeigt Sonderausstattungen gegen Mehrpreis. Alle Angaben basieren auf den Merkmalen des deutschen Marktes. Irrtum, Änderung und Zwischenverkauf vorbehalten. Benefit-Aktion, gültig bis 17.12.2026 bzw. solange der Vorrat reicht.</p>
 
         <p style="margin:0 0 4px; color:#B9C4BF; font-weight:700;">Fahrzeug</p>
-        <p style="margin:0 0 12px;">Škoda Epiq Essence 40 (38,5 kWh) 99 kW (135 PS) 1-Gang-Automatik · Lackierung Marble-Grau · Stoffausstattung „Studio" Schwarz/Grau. Fahrzeugpreis ab Werk (inkl. MwSt.): <strong style="color:#fff;">27.900,00 €</strong>. Konfigurationscode CNPB29LR. Alle Preise inkl. MwSt. zzgl. Überführungskosten in Höhe von 990,00 € und Zulassungskosten. Änderungen und Irrtümer vorbehalten.</p>
+        <p style="margin:0 0 12px;">Škoda Epiq Essence 40 (38,5 kWh) 99 kW (135 PS) 1-Gang-Automatik · Lackierung Marble-Grau · Stoffausstattung „Studio" Schwarz/Grau. Fahrzeugpreis ab Werk (inkl. MwSt.): <strong style="color:#fff;">27.900,00 €</strong>. Konfigurationscode CNPB29LR. Alle Preise inkl. MwSt. zzgl. Überführungskosten in Höhe von 1.190,00 € und Zulassungskosten. Änderungen und Irrtümer vorbehalten.</p>
 
         <p style="margin:0 0 4px; color:#B9C4BF; font-weight:700;">Leasingangebot</p>
-        <p style="margin:0 0 12px;">¹ Ein unverbindliches Privatleasing-Angebot der Škoda Leasing, Zweigniederlassung der Volkswagen Leasing GmbH, Gifhorner Str. 57, 38112 Braunschweig, vermittelt durch die AS Automobile GmbH als ungebundener Vermittler. Fahrzeugpreis (Kalkulationsbasis) 27.900,00 €. Einmalige Leasing-Sonderzahlung 6.000,00 €, Laufzeit 36 Monate, jährliche Fahrleistung 10.000 km, ohne Gebrauchtwagenabrechnung, 36 monatliche Leasingraten ohne Dienstleistung à <strong style="color:#fff;">129,00 €</strong>. Leasing-Gesamtbetrag 10.644,00 €. Mehrkilometer 9,16 ct, Minderkilometer 4,17 ct, jeweils 2.500 km berechnungsfrei. Zzgl. Überführungskosten i. H. v. 990,00 € und Zulassungskosten. Alle Preise inkl. 19 % MwSt. Bonität vorausgesetzt. Angebot gültig, solange der Vorrat reicht. Änderungen und Irrtümer vorbehalten. Für Verbraucher besteht ein gesetzliches Widerrufsrecht.</p>
+        <p style="margin:0 0 12px;">¹ Ein unverbindliches Privatleasing-Angebot der Škoda Leasing, Zweigniederlassung der Volkswagen Leasing GmbH, Gifhorner Str. 57, 38112 Braunschweig, vermittelt durch die AS Automobile GmbH als ungebundener Vermittler. Fahrzeugpreis (Kalkulationsbasis) 27.900,00 €. Einmalige Leasing-Sonderzahlung 6.000,00 €, Laufzeit 36 Monate, jährliche Fahrleistung 10.000 km, ohne Gebrauchtwagenabrechnung, 36 monatliche Leasingraten ohne Dienstleistung à <strong style="color:#fff;">129,00 €</strong>. Leasing-Gesamtbetrag 10.644,00 €. Mehrkilometer 9,16 ct, Minderkilometer 4,17 ct, jeweils 2.500 km berechnungsfrei. Zzgl. Überführungskosten i. H. v. 1.190,00 € und Zulassungskosten. Alle Preise inkl. 19 % MwSt. Bonität vorausgesetzt. Angebot gültig, solange der Vorrat reicht. Änderungen und Irrtümer vorbehalten. Für Verbraucher besteht ein gesetzliches Widerrufsrecht.</p>
         <p style="margin:0 0 12px;">² Die Steuerbefreiung wird bei erstmaliger Zulassung des Elektrofahrzeugs in der Zeit vom 18.05.2011 bis 31.12.2030 für zehn Jahre ab dem Tag der erstmaligen Zulassung gewährt, längstens jedoch bis zum 31.12.2035.</p>
-        <p style="margin:0 0 12px;">³ Der als Sonderzahlung eingesetzte Betrag kann im Zuge des E-Auto-Förderprogramms des Bundesumweltministeriums in Höhe von bis zu 6.000,00 € rückerstattet werden. Die Höhe des Förderbetrags ist abhängig vom zu versteuernden Haushaltsjahreseinkommen und der im Haushalt lebenden Kinder unter 18 Jahren. Die Beantragung der Förderung, die Prüfung der Fördervoraussetzungen sowie die Auszahlung des Förderbetrags erfolgen eigenverantwortlich durch den Kunden. Weitere Informationen unter www.bundesumweltministerium.de.</p>
+        <p style="margin:0 0 12px;">³ Der als Sonderzahlung eingesetzte Betrag kann im Zuge des E-Auto-Förderprogramms des Bundesumweltministeriums in Höhe von bis zu 6.000,00 € rückerstattet werden. Die Höhe des Förderbetrags ist abhängig vom zu versteuernden Haushaltsjahreseinkommen und der im Haushalt lebenden Kinder unter 18 Jahren und richtet sich nach der Fördertabelle des Bundes; sie ist damit individuell, ein Betrag von 6.000,00 € ist nicht garantiert. Die Beantragung der Förderung, die Prüfung der Fördervoraussetzungen sowie die Auszahlung des Förderbetrags erfolgen eigenverantwortlich durch den Kunden. Weitere Informationen unter www.bundesumweltministerium.de.</p>
 
         <p style="margin:0 0 4px; color:#B9C4BF; font-weight:700;">Information zu Verbrauchswerten</p>
         <p style="margin:0 0 6px;">Škoda Epiq Essence 40 (38,5 kWh) 99 kW — Stromverbrauch (WLTP*) kombiniert: 13,9 kWh/100 km. CO₂-Emissionen kombiniert: 0,0 g/km**. CO₂-Klasse: A.</p>
@@ -787,17 +814,24 @@ try{window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:'view_con
 <script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;: {&quot;width&quot;: 1140, &quot;height&quot;: 900}}">
 class Component extends DCLogic {
   state = {
+    einkommen: 'bis45', kinder: '0',
     anzahlung: 6000, laufzeit: 36, km: 10000,
     mode: 'leasing',                 // 'leasing' | 'finanzierung' | 'kauf'
     activeImg: 'img/epiq-heck.webp',
     color: 'Marble-Grau',
   };
 
+  praemie() {
+    const s = this.state;
+    const T = { bis45: [5000, 5500, 6000], bis60: [4000, 4500, 5000], bis80: [3000, 3500, 4000], bis85: [0, 3500, 4000], bis90: [0, 0, 4000], ueber90: [0, 0, 0] };
+    const row = T[s.einkommen] || T.bis45;
+    return row[Math.min(2, Number(s.kinder) || 0)];
+  }
   fmt(n) { return Math.round(n).toLocaleString('de-DE'); }
 
   computeLeasing() {
     const { anzahlung, laufzeit, km } = this.state;
-    let r = 129 + ((km - 10000) / 1000) * 4;
+    let r = 129 + Math.max(0, (6000 - anzahlung) / 1000) * 20 + Math.max(0, (km - 10000) / 5000) * 25;
     return Math.max(49, Math.round(r));
   }
 
@@ -810,6 +844,12 @@ class Component extends DCLogic {
     return Math.max(0, Math.round(r));
   }
 
+  extraVals() {
+    const s = this.state; const pr = this.praemie(); const eff = Math.max(0, 6000 - pr);
+    const persRate = 129 + Math.round(Math.max(0, 6000 - pr) / 1000 * 20);
+    return { persRateFmt: this.fmt(persRate), einkommen: s.einkommen, kinder: s.kinder, onEinkommen: (e) => this.setState({ einkommen: e.target.value }), onKinder: (e) => this.setState({ kinder: e.target.value }),
+      praemieOk: pr > 0, praemieNone: pr <= 0, praemieFmt: this.fmt(pr), effSzFmt: this.fmt(eff) };
+  }
   renderVals() {
     const s = this.state;
     const num = (k) => (e) => this.setState({ [k]: Number(e.target.value) });
@@ -821,6 +861,7 @@ class Component extends DCLogic {
     for (let k = 0; k < total; k++) {
       dots.push({ cls: k === idx ? 'on' : '', onClick: () => { const el = document.querySelector('.sk-carousel'); if (el) el.scrollTo({ left: el.clientWidth * k, behavior: 'smooth' }); this.setState({ imgIdx: k }); } });
     }
+    const goImg = (k) => () => { const el = document.querySelector('.sk-carousel'); if (el) el.scrollTo({ left: el.clientWidth * k, behavior: 'smooth' }); this.setState({ imgIdx: k }); };
     const onCarouselScroll = (e) => { const el = e.target; const k = Math.round(el.scrollLeft / el.clientWidth); if (k !== (this.state.imgIdx || 0)) this.setState({ imgIdx: k }); };
 
     const isLeasing = s.mode === 'leasing';
@@ -852,8 +893,8 @@ class Component extends DCLogic {
     const setColor = (name) => () => this.setState({ color: name });
 
     const anfrageHref = 'anfrage/?mode=' + s.mode +
-      '&anzahlung=' + s.anzahlung + '&laufzeit=' + s.laufzeit + '&km=' + s.km +
-      '&rate=' + rateNum + '&color=' + encodeURIComponent(s.color);
+      '&anzahlung=' + (this.praemie() > 0 ? this.praemie() : s.anzahlung) + '&laufzeit=' + s.laufzeit + '&km=' + s.km +
+      '&rate=' + (this.praemie() > 0 ? (129 + Math.round(Math.max(0, 6000 - this.praemie()) / 1000 * 20)) : rateNum) + '&color=' + encodeURIComponent(s.color) + '&einkommen=' + s.einkommen + '&kinder=' + s.kinder;
 
     const lRate = this.computeLeasing();
     const lGesamt = lRate * s.laufzeit + s.anzahlung;
@@ -868,7 +909,7 @@ class Component extends DCLogic {
       // gallery
       imgCounter: (idx + 1) + '/' + total,
       isFirstImg: idx === 0,
-      dots,
+      dots, thumbA: goImg(1), thumbB: goImg(2), thumbACls: idx === 1 ? 'on' : '', thumbBCls: idx === 2 ? 'on' : '',
       onCarouselScroll,
       activeImg: s.activeImg,
       setImg0: pickImg('img/epiq-heck.webp'),
@@ -912,6 +953,7 @@ class Component extends DCLogic {
       onAnz: num('anzahlung'), onLaufzeit: num('laufzeit'), onKm: num('km'),
       rateFmt: this.fmt(rateNum), rateLabel, rateUnit,
       anfrageHref,
+      ...this.extraVals(),
     };
   }
 }
