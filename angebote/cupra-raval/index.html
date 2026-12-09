@@ -525,7 +525,7 @@ try{window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:'view_con
         </div>
         <sc-if value="{{ praemieOk }}" hint-placeholder-val="{{ true }}">
           <div style="margin-top:16px; display:flex; flex-wrap:wrap; gap:14px 28px; align-items:baseline; background:#000; color:#fff; border-radius:14px; padding:16px 18px;">
-            <div><div style="font-size:12px; color:rgba(255,255,255,0.7);">Ihre E-Auto-Prämie³ = Ihre Sonderzahlung</div><div style="font-size:32px; font-weight:800; color:#FF2B62; letter-spacing:-.03em; line-height:1.1;">{{ praemieFmt }} €</div></div><div><div style="font-size:12px; color:rgba(255,255,255,0.7);">Ihr Eigenanteil</div><div style="font-size:28px; font-weight:800; line-height:1.1;">0 €</div></div><div><div style="font-size:12px; color:rgba(255,255,255,0.7);">Ihre Leasingrate</div><div style="font-size:28px; font-weight:800; line-height:1.1;">{{ persRateFmt }} € <span style="font-size:13px; font-weight:700;">mtl.¹</span></div></div><a href="{{ anfrageHref }}" style="margin-left:auto; display:inline-flex; align-items:center; gap:9px; text-decoration:none; background:#FF2B62; color:#000; font-weight:800; font-size:15px; padding:13px 20px; border-radius:10px;"><i class="fa-solid fa-paper-plane"></i> Mit diesen Angaben anfragen</a>
+            <div><div style="font-size:12px; color:rgba(255,255,255,0.7);">Ihre E-Auto-Prämie³ = Ihre Sonderzahlung</div><div style="font-size:32px; font-weight:800; color:#FF2B62; letter-spacing:-.03em; line-height:1.1;">{{ praemieFmt }} €</div></div><div><div style="font-size:12px; color:rgba(255,255,255,0.7);">Ihr Eigenanteil</div><div style="font-size:28px; font-weight:800; line-height:1.1;">0 €</div></div><div><div style="font-size:12px; color:rgba(255,255,255,0.7);">Ihre Leasingrate</div><div style="font-size:28px; font-weight:800; line-height:1.1;">{{ persRateFmt }}{{ persRateEur }} <span style="font-size:13px; font-weight:700;">{{ persRateMtl }}</span></div></div><a href="{{ anfrageHref }}" style="margin-left:auto; display:inline-flex; align-items:center; gap:9px; text-decoration:none; background:#FF2B62; color:#000; font-weight:800; font-size:15px; padding:13px 20px; border-radius:10px;"><i class="fa-solid fa-paper-plane"></i> Mit diesen Angaben anfragen</a>
           </div>
         </sc-if>
         <sc-if value="{{ praemieNone }}" hint-placeholder-val="{{ false }}">
@@ -828,7 +828,7 @@ class Component extends DCLogic {
   extraVals() {
     const s = this.state; const pr = this.praemie(); const eff = Math.max(0, 6000 - pr);
     const persRate = 129 + Math.round(Math.max(0, 6000 - pr) / 1000 * 20);
-    return { persRateFmt: this.fmt(persRate), einkommen: s.einkommen, kinder: s.kinder, onEinkommen: (e) => this.setState({ einkommen: e.target.value }), onKinder: (e) => this.setState({ kinder: e.target.value }),
+    return { persRateFmt: pr >= 6000 ? this.fmt(persRate) : 'auf Anfrage', persRateEur: pr >= 6000 ? ' €' : '', persRateMtl: pr >= 6000 ? 'mtl.¹' : 'finale Rate per E-Mail', einkommen: s.einkommen, kinder: s.kinder, onEinkommen: (e) => this.setState({ einkommen: e.target.value }), onKinder: (e) => this.setState({ kinder: e.target.value }),
       praemieOk: pr > 0, praemieNone: pr <= 0, praemieFmt: this.fmt(pr), effSzFmt: this.fmt(eff) };
   }
   renderVals() {

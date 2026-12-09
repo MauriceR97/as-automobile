@@ -171,6 +171,20 @@ select.sk-field { -webkit-appearance:none; appearance:none; background:#fff url(
         </div>
       </div>
       <form onSubmit="{{ onSubmit }}">
+        <sc-if value="{{ devPop }}" hint-placeholder-val="{{ false }}">
+        <div style="position:fixed; inset:0; z-index:200; background:rgba(0,0,0,0.55); display:flex; align-items:center; justify-content:center; padding:20px;">
+          <div role="dialog" aria-modal="true" style="background:#fff; color:#0D0D0D; border-radius:18px; max-width:460px; width:100%; padding:clamp(22px,4vw,30px); box-shadow:0 30px 80px rgba(0,0,0,0.35);">
+            <div style="width:52px; height:52px; border-radius:999px; background:#FFF3CD; color:#9A6B00; display:grid; place-items:center; font-size:22px; margin-bottom:14px;"><i class="fa-solid fa-circle-info"></i></div>
+            <h3 style="margin:0 0 8px; font-size:20px; font-weight:800; letter-spacing:-.02em;">Ihre Rate ändert sich</h3>
+            <p style="margin:0 0 10px; font-size:14px; line-height:1.6; color:#4A4A4A;">Sie haben Sonderzahlung, Laufzeit oder Fahrleistung gegenüber dem Aktionsangebot angepasst. Die Rate lässt sich in diesem Fall nicht einfach hochrechnen – wir kalkulieren Ihr Angebot individuell.</p>
+            <p style="margin:0 0 18px; font-size:14px; line-height:1.6; color:#4A4A4A;"><strong style="color:#0D0D0D;">Ihre finale Rate erhalten Sie mit dem persönlichen Angebot per E-Mail.</strong> Bis dahin zeigen wir die Rate als „auf Anfrage“ an.</p>
+            <div style="display:flex; flex-direction:column; gap:10px;">
+              <button type="button" onClick="{{ closeDevPop }}" class="sk-primary" style="padding:14px;"><i class="fa-solid fa-check"></i> Verstanden – Angebot anfragen</button>
+              <button type="button" onClick="{{ resetDev }}" style="font-family:inherit; cursor:pointer; background:#fff; color:#0D0D0D; border:1px solid #D9D9D9; border-radius:11px; padding:13px; font-weight:700; font-size:14px;">Zurück zum Aktionsangebot</button>
+            </div>
+          </div>
+        </div>
+        </sc-if>
 
         <!-- Angebotsanfrage (einstufig) -->
         <sc-if value="{{ step4 }}" hint-placeholder-val="{{ true }}">
@@ -411,7 +425,11 @@ class Component extends DCLogic {
   }
 
   rateDeviates() {
-    return false;
+    const DEF_ANZ = 6000, DEF_LZ = 36, DEF_KM = 10000; const s = this.state;
+    return Number(s.anzahlung) !== DEF_ANZ || Number(s.km) !== DEF_KM || Number(s.laufzeit) !== DEF_LZ;
+  }
+  resetDeviation() {
+    const DEF_ANZ = 6000, DEF_LZ = 36; this.setState({ anzahlung: DEF_ANZ, km: 10000, laufzeit: DEF_LZ, devDismissed: false });
   }
 
   colorImg() { return '../img/born-hero.webp'; }
@@ -481,7 +499,7 @@ class Component extends DCLogic {
     const s = this.state;
     if (!s.loyal) { this.setState({ loyalMissing: true }); return; }
     if (!s.consent) { this.setState({ consentMissing: true }); return; }
-    const rate = this.rateDeviates() ? 'Preis abweichend – folgt mit dem Angebot' : this.computeRate();
+    const rate = this.rateDeviates() ? 'auf Anfrage – individuelle Kalkulation, finale Rate folgt per E-Mail' : this.computeRate();
     const modeLabel = s.mode === 'kauf' ? 'Kauf' : (s.mode === 'finanzierung' ? 'Finanzierung' : 'Leasing');
     const probe = s.probefahrt === 'ja';
     const terminText = '';
@@ -628,10 +646,11 @@ class Component extends DCLogic {
       eigenanteilNote: (s.foerderung && s.calcTouched && this.praemie() > 0) ? ('Ihr Eigenanteil: ' + this.fmt(Math.max(0, Number(s.anzahlung) - this.praemie())) + ' € – ' + this.fmt(Math.min(Number(s.anzahlung), this.praemie())) + ' € übernimmt der Staat³') : '',
       laufzeit: s.laufzeit, km: s.km, kmFmt: this.fmt(s.km), color: s.color,
       onAnz: num('anzahlung'), onLaufzeit: num('laufzeit'), onKm: num('km'),
+      devPop: rateDev && !s.devDismissed, rateDevNote: rateDev, closeDevPop: () => this.setState({ devDismissed: true }), resetDev: () => this.resetDeviation(),
 
-      rateFmt: rateDev ? 'Preis abweichend' : this.fmt(rateNum),
+      rateFmt: rateDev ? 'auf Anfrage' : this.fmt(rateNum),
       rateEur: rateDev ? '' : '\u00a0€', rateMtl: rateDev ? '' : 'mtl.',
-      rateLabel: rateDev ? 'Rate erhalten Sie mit dem Angebot' : 'Leasingrate ca.',
+      rateLabel: rateDev ? 'Leasingrate' : 'Leasingrate ca.',
       rateSuffix: rateDev ? '' : (isKauf ? '' : 'mtl.'),
 
       probeJa: probe, probeNein: !probe,
