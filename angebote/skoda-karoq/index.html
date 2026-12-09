@@ -71,7 +71,7 @@ try{window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:'view_con
   .sk-anim section.sk-rev.sk-in{opacity:1;transform:none;}
   @media (prefers-reduced-motion: reduce){.sk-anim section.sk-rev{opacity:1!important;transform:none!important;transition:none!important;}}
   @media (max-width:600px){ #CookiebotWidget, #CybotCookiebotDialogBottomWidget { bottom:92px !important; } }
-.sk-tankbadge{display:none}@media(max-width:920px){.sk-eye-sub{display:none}.sk-tankbadge{display:block; margin:12px -22px -2px 0; text-align:right; overflow:hidden; pointer-events:none;}.sk-tankbadge img{display:inline-block; width:min(78%,300px); height:auto; margin-right:-6px; transform:translateX(110%); animation:sk-tank-in .7s cubic-bezier(.2,.8,.2,1) .35s forwards; filter:drop-shadow(0 6px 16px rgba(0,0,0,0.35));}}@keyframes sk-tank-in{to{transform:translateX(0)}}@media(prefers-reduced-motion:reduce){.sk-tankbadge img{animation:none; transform:none}}
+.sk-tankbadge{display:none}@media(max-width:920px){.sk-eye{display:none!important}.sk-tankbadge{display:block; margin:12px -22px -2px 0; text-align:right; overflow:hidden; pointer-events:none;}.sk-tankbadge img{display:inline-block; width:min(78%,300px); height:auto; margin-right:-6px; transform:translateX(110%); animation:sk-tank-in .7s cubic-bezier(.2,.8,.2,1) .35s forwards; filter:drop-shadow(0 6px 16px rgba(0,0,0,0.35));}}@keyframes sk-tank-in{to{transform:translateX(0)}}@media(prefers-reduced-motion:reduce){.sk-tankbadge img{animation:none; transform:none}}
 </style>
 <script>
 (function(){try{
@@ -287,7 +287,7 @@ try{window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:'view_con
     <div style="position:absolute; left:0; right:0; bottom:0; padding:48px 18px 36px; background:linear-gradient(to top, rgba(0,0,0,0.78), rgba(0,0,0,0)); pointer-events:none;">
     </div>
     <sc-if value="{{ isFirstImg }}" hint-placeholder-val="{{ true }}">
-    <a href="#tankgutschein" style="position:absolute; top:18px; left:20px; z-index:4; display:flex; align-items:center; gap:12px; text-decoration:none; color:#fff; text-shadow:0 2px 14px rgba(0,0,0,0.7);">
+    <a href="#tankgutschein" class="sk-eye" style="position:absolute; top:18px; left:20px; z-index:4; display:flex; align-items:center; gap:12px; text-decoration:none; color:#fff; text-shadow:0 2px 14px rgba(0,0,0,0.7);">
       <i class="fa-solid fa-gas-pump" style="font-size:clamp(30px,3.6vw,42px); color:#78FAAF; filter:drop-shadow(0 2px 10px rgba(0,0,0,0.6));"></i>
       <span style="display:flex; flex-direction:column; line-height:1.05;"><span style="font-size:clamp(18px,2.4vw,26px); font-weight:800; letter-spacing:.06em; text-transform:uppercase;">500 € Tankgutschein</span><span class="sk-eye-sub" style="font-size:clamp(11px,1.3vw,13px); font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:#78FAAF; margin-top:4px;">geschenkt · sofort verfügbar</span></span>
     </a>
@@ -361,12 +361,23 @@ try{window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:'view_con
       <summary><span class="sk-sumhead"><span class="sk-summicon"><i class="fa-solid fa-list-check"></i></span> Ausstattung</span> <i class="fa-solid fa-chevron-down sk-chev"></i></summary>
       <div class="sk-accbody">
         <div class="sk-equip">
-          <div style="display:flex; gap:10px; align-items:flex-start; font-size:15px;"><i class="fa-solid fa-check" style="color:var(--sk-green); margin-top:3px;"></i> Anhängerkupplung</div>
-          <div style="display:flex; gap:10px; align-items:flex-start; font-size:15px;"><i class="fa-solid fa-check" style="color:var(--sk-green); margin-top:3px;"></i> Matrix-LED-Scheinwerfer</div>
-          <div style="display:flex; gap:10px; align-items:flex-start; font-size:15px;"><i class="fa-solid fa-check" style="color:var(--sk-green); margin-top:3px;"></i> Rückfahrkamera</div>
-          <div style="display:flex; gap:10px; align-items:flex-start; font-size:15px;"><i class="fa-solid fa-check" style="color:var(--sk-green); margin-top:3px;"></i> Graphite-Grau Metallic</div>
-          <div style="display:flex; gap:10px; align-items:flex-start; font-size:15px;"><i class="fa-solid fa-check" style="color:var(--sk-green); margin-top:3px;"></i> Tankgutschein 500 € inklusive</div>
-          <div style="display:flex; gap:10px; align-items:flex-start; font-size:15px;"><i class="fa-solid fa-check" style="color:var(--sk-green); margin-top:3px;"></i> Neuwagengarantie</div>
+          <div style="display:flex; gap:10px; align-items:flex-start; font-size:15px;"><i class="fa-solid fa-check" style="color:var(--sk-green); margin-top:3px;"></i> Lackierung Graphite-Grau Metallic</div>
+          <div style="display:flex; gap:10px; align-items:flex-start; font-size:15px;"><i class="fa-solid fa-check" style="color:var(--sk-green); margin-top:3px;"></i> Sondermodell Tour (Basis Selection)</div>
+          <div style="display:flex; gap:10px; align-items:flex-start; font-size:15px;"><i class="fa-solid fa-check" style="color:var(--sk-green); margin-top:3px;"></i> 8″-Digital Cockpit</div>
+          <div style="display:flex; gap:10px; align-items:flex-start; font-size:15px;"><i class="fa-solid fa-check" style="color:var(--sk-green); margin-top:3px;"></i> Infotainmentsystem mit Wireless SmartLink (Apple CarPlay &amp; Android Auto)</div>
+          <div style="display:flex; gap:10px; align-items:flex-start; font-size:15px;"><i class="fa-solid fa-check" style="color:var(--sk-green); margin-top:3px;"></i> Climatronic 2-Zonen-Klimaautomatik mit Allergenfilter</div>
+          <div style="display:flex; gap:10px; align-items:flex-start; font-size:15px;"><i class="fa-solid fa-check" style="color:var(--sk-green); margin-top:3px;"></i> Digitaler Radioempfang DAB+ &amp; Sprachsteuerung</div>
+          <div style="display:flex; gap:10px; align-items:flex-start; font-size:15px;"><i class="fa-solid fa-check" style="color:var(--sk-green); margin-top:3px;"></i> Spurhalteassistent (Lane Assist) &amp; Frontradarassistent (Front Assist)</div>
+          <div style="display:flex; gap:10px; align-items:flex-start; font-size:15px;"><i class="fa-solid fa-check" style="color:var(--sk-green); margin-top:3px;"></i> Verkehrszeichenerkennung &amp; Müdigkeitserkennung</div>
+          <div style="display:flex; gap:10px; align-items:flex-start; font-size:15px;"><i class="fa-solid fa-check" style="color:var(--sk-green); margin-top:3px;"></i> Geschwindigkeitsregelanlage mit Speedlimiter</div>
+          <div style="display:flex; gap:10px; align-items:flex-start; font-size:15px;"><i class="fa-solid fa-check" style="color:var(--sk-green); margin-top:3px;"></i> LED-Tagfahrlicht &amp; LED-Heckleuchten in Kristallglasoptik</div>
+          <div style="display:flex; gap:10px; align-items:flex-start; font-size:15px;"><i class="fa-solid fa-check" style="color:var(--sk-green); margin-top:3px;"></i> Regensensor &amp; Fahrlichtassistent (Easy Light Assist)</div>
+          <div style="display:flex; gap:10px; align-items:flex-start; font-size:15px;"><i class="fa-solid fa-check" style="color:var(--sk-green); margin-top:3px;"></i> Elektrisch einstell-, anklapp- &amp; beheizbare Außenspiegel</div>
+          <div style="display:flex; gap:10px; align-items:flex-start; font-size:15px;"><i class="fa-solid fa-check" style="color:var(--sk-green); margin-top:3px;"></i> Elektronische Parkbremse mit Auto-Hold &amp; Berganfahrassistent</div>
+          <div style="display:flex; gap:10px; align-items:flex-start; font-size:15px;"><i class="fa-solid fa-check" style="color:var(--sk-green); margin-top:3px;"></i> Dachreling in Schwarz</div>
+          <div style="display:flex; gap:10px; align-items:flex-start; font-size:15px;"><i class="fa-solid fa-check" style="color:var(--sk-green); margin-top:3px;"></i> Bluetooth-Freisprecheinrichtung &amp; 2 USB-Anschlüsse vorn</div>
+          <div style="display:flex; gap:10px; align-items:flex-start; font-size:15px;"><i class="fa-solid fa-check" style="color:var(--sk-green); margin-top:3px;"></i> Care Connect (3 Jahre) &amp; Notruffunktion eCall+</div>
+          <div style="display:flex; gap:10px; align-items:flex-start; font-size:15px;"><i class="fa-solid fa-check" style="color:var(--sk-green); margin-top:3px;"></i> u. v. m.</div>
         </div>
       </div>
     </details>
@@ -411,12 +422,23 @@ try{window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:'view_con
         </div>
         <h2 style="margin:0 0 18px; font-size:clamp(26px,4vw,32px); font-weight:800; letter-spacing:-.02em;">Karoq — Highlights inklusive, sofort verfügbar</h2>
         <div class="sk-equip">
-          <div style="display:flex; gap:10px; align-items:flex-start; font-size:15px;"><i class="fa-solid fa-check" style="color:var(--sk-green); margin-top:3px;"></i> Anhängerkupplung</div>
-          <div style="display:flex; gap:10px; align-items:flex-start; font-size:15px;"><i class="fa-solid fa-check" style="color:var(--sk-green); margin-top:3px;"></i> Matrix-LED-Scheinwerfer</div>
-          <div style="display:flex; gap:10px; align-items:flex-start; font-size:15px;"><i class="fa-solid fa-check" style="color:var(--sk-green); margin-top:3px;"></i> Rückfahrkamera</div>
-          <div style="display:flex; gap:10px; align-items:flex-start; font-size:15px;"><i class="fa-solid fa-check" style="color:var(--sk-green); margin-top:3px;"></i> Graphite-Grau Metallic</div>
-          <div style="display:flex; gap:10px; align-items:flex-start; font-size:15px;"><i class="fa-solid fa-check" style="color:var(--sk-green); margin-top:3px;"></i> Tankgutschein 500 € inklusive</div>
-          <div style="display:flex; gap:10px; align-items:flex-start; font-size:15px;"><i class="fa-solid fa-check" style="color:var(--sk-green); margin-top:3px;"></i> Neuwagengarantie</div>
+          <div style="display:flex; gap:10px; align-items:flex-start; font-size:15px;"><i class="fa-solid fa-check" style="color:var(--sk-green); margin-top:3px;"></i> Lackierung Graphite-Grau Metallic</div>
+          <div style="display:flex; gap:10px; align-items:flex-start; font-size:15px;"><i class="fa-solid fa-check" style="color:var(--sk-green); margin-top:3px;"></i> Sondermodell Tour (Basis Selection)</div>
+          <div style="display:flex; gap:10px; align-items:flex-start; font-size:15px;"><i class="fa-solid fa-check" style="color:var(--sk-green); margin-top:3px;"></i> 8″-Digital Cockpit</div>
+          <div style="display:flex; gap:10px; align-items:flex-start; font-size:15px;"><i class="fa-solid fa-check" style="color:var(--sk-green); margin-top:3px;"></i> Infotainmentsystem mit Wireless SmartLink (Apple CarPlay &amp; Android Auto)</div>
+          <div style="display:flex; gap:10px; align-items:flex-start; font-size:15px;"><i class="fa-solid fa-check" style="color:var(--sk-green); margin-top:3px;"></i> Climatronic 2-Zonen-Klimaautomatik mit Allergenfilter</div>
+          <div style="display:flex; gap:10px; align-items:flex-start; font-size:15px;"><i class="fa-solid fa-check" style="color:var(--sk-green); margin-top:3px;"></i> Digitaler Radioempfang DAB+ &amp; Sprachsteuerung</div>
+          <div style="display:flex; gap:10px; align-items:flex-start; font-size:15px;"><i class="fa-solid fa-check" style="color:var(--sk-green); margin-top:3px;"></i> Spurhalteassistent (Lane Assist) &amp; Frontradarassistent (Front Assist)</div>
+          <div style="display:flex; gap:10px; align-items:flex-start; font-size:15px;"><i class="fa-solid fa-check" style="color:var(--sk-green); margin-top:3px;"></i> Verkehrszeichenerkennung &amp; Müdigkeitserkennung</div>
+          <div style="display:flex; gap:10px; align-items:flex-start; font-size:15px;"><i class="fa-solid fa-check" style="color:var(--sk-green); margin-top:3px;"></i> Geschwindigkeitsregelanlage mit Speedlimiter</div>
+          <div style="display:flex; gap:10px; align-items:flex-start; font-size:15px;"><i class="fa-solid fa-check" style="color:var(--sk-green); margin-top:3px;"></i> LED-Tagfahrlicht &amp; LED-Heckleuchten in Kristallglasoptik</div>
+          <div style="display:flex; gap:10px; align-items:flex-start; font-size:15px;"><i class="fa-solid fa-check" style="color:var(--sk-green); margin-top:3px;"></i> Regensensor &amp; Fahrlichtassistent (Easy Light Assist)</div>
+          <div style="display:flex; gap:10px; align-items:flex-start; font-size:15px;"><i class="fa-solid fa-check" style="color:var(--sk-green); margin-top:3px;"></i> Elektrisch einstell-, anklapp- &amp; beheizbare Außenspiegel</div>
+          <div style="display:flex; gap:10px; align-items:flex-start; font-size:15px;"><i class="fa-solid fa-check" style="color:var(--sk-green); margin-top:3px;"></i> Elektronische Parkbremse mit Auto-Hold &amp; Berganfahrassistent</div>
+          <div style="display:flex; gap:10px; align-items:flex-start; font-size:15px;"><i class="fa-solid fa-check" style="color:var(--sk-green); margin-top:3px;"></i> Dachreling in Schwarz</div>
+          <div style="display:flex; gap:10px; align-items:flex-start; font-size:15px;"><i class="fa-solid fa-check" style="color:var(--sk-green); margin-top:3px;"></i> Bluetooth-Freisprecheinrichtung &amp; 2 USB-Anschlüsse vorn</div>
+          <div style="display:flex; gap:10px; align-items:flex-start; font-size:15px;"><i class="fa-solid fa-check" style="color:var(--sk-green); margin-top:3px;"></i> Care Connect (3 Jahre) &amp; Notruffunktion eCall+</div>
+          <div style="display:flex; gap:10px; align-items:flex-start; font-size:15px;"><i class="fa-solid fa-check" style="color:var(--sk-green); margin-top:3px;"></i> u. v. m.</div>
         </div>
         <p style="margin:22px 0 0; font-size:14px; color:#6B776F; line-height:1.65;">Fahrzeugpreis (inkl. MwSt.): <strong style="color:var(--sk-ink)">36.270,00 €</strong>. Kraftstoffverbrauch (WLTP) kombiniert 5,9 l/100 km, CO₂-Emissionen kombiniert 134 g/km, CO₂-Klasse D. Werte nach WLTP (kombiniert) laut Herstellerangabe für das Angebotsfahrzeug Škoda Karoq Tour 1,0 TSI 85 kW, 6-Gang-Schaltgetriebe. Abbildungen zeigen Sonderausstattungen gegen Mehrpreis.</p>
       </div>
