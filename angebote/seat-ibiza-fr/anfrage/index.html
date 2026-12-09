@@ -80,6 +80,13 @@ fbq('init','1422851823195089');fbq('track','PageView');
     .sk-asidemedia { aspect-ratio: auto; height: 140px; }
   }
   @media (max-width: 520px) { .sk-grid2 { grid-template-columns: 1fr; } }
+  .sk-msum { display:none; }
+  @media (max-width: 860px) {
+    .sk-aside-top { display:none; }
+    .sk-msum { display:flex; }
+    .sk-formcard { border-radius:0 !important; border-left:none !important; border-right:none !important; margin:0 calc(-1*clamp(16px,4vw,24px)); }
+    .sk-main { padding-top:0 !important; }
+  }
   .sk-fbar { display:none; position:fixed; left:0; right:0; bottom:0; z-index:60; background:#fff; border-top:1px solid #E8E8E8; padding:10px 14px; box-shadow:0 -6px 20px rgba(0,0,0,0.10); align-items:center; justify-content:space-between; gap:12px; }
   @media (max-width:860px) { .sk-fbar { display:flex; } body { padding-bottom:86px; } #CookiebotWidget, #CybotCookiebotDialogBottomWidget { bottom:96px !important; } }
   .sk-field { width:100%; font-family:inherit; font-size:15px; padding:13px 14px; border:1px solid #D5DDD9; border-radius:9px; outline:none; background:#fff; color:var(--sk-ink); }
@@ -150,7 +157,15 @@ select.sk-field { -webkit-appearance:none; appearance:none; background:#fff url(
   <div class="sk-container sk-main" style="padding-top:clamp(24px,5vw,40px); padding-bottom:clamp(40px,6vw,64px);">
 
     <!-- Formular -->
-    <div style="background:#fff; border:1px solid #E7ECE9; border-radius:18px; padding:clamp(22px,4vw,34px);">
+    <div class="sk-formcard" style="background:#fff; border:1px solid #E7ECE9; border-radius:18px; padding:clamp(22px,4vw,34px);">
+      <div class="sk-msum" style="position:relative; align-items:center; gap:14px; background:#1E1E21; color:#fff; border-radius:14px; padding:12px; margin-bottom:22px;">
+        <div style="width:92px; height:64px; border-radius:10px; overflow:hidden; flex:none; background:#fff;"><img src="{{ colorImg }}" alt="SEAT Ibiza FR" style="width:100%; height:100%; object-fit:cover; display:block;" /></div>
+        <div style="min-width:0; flex:1;"><div style="display:inline-block; background:#FFD500; color:#111; border-radius:6px; padding:3px 7px; font-size:9px; font-weight:900; letter-spacing:.04em; text-transform:uppercase; margin-bottom:4px; white-space:nowrap; max-width:100%; overflow:hidden; text-overflow:ellipsis;">Benefit-Aktion</div>
+          <div style="font-weight:800; font-size:15px;">SEAT Ibiza FR</div>
+          <div style="display:flex; align-items:baseline; gap:6px; line-height:1.1; margin-top:2px;"><span style="font-size:28px; white-space:nowrap; font-weight:800; color:var(--sk-mint); letter-spacing:-.03em;">{{ rateFmt }}{{ rateEur }}</span><span style="font-size:12px; font-weight:700;">{{ rateMtl }}</span></div>
+          <div style="font-size:11px; color:rgba(255,255,255,0.72); margin-top:2px;">{{ laufzeit }} Mon. · {{ kmFmt }} km · {{ anzahlungFmt }} € Sonderzahlung</div>
+        </div>
+      </div>
       <form onSubmit="{{ onSubmit }}">
 
         <!-- Angebotsanfrage (einstufig) -->
