@@ -172,8 +172,7 @@ select.sk-field { -webkit-appearance:none; appearance:none; background:#fff url(
           <div role="dialog" aria-modal="true" style="background:#fff; color:#0D0D0D; border-radius:18px; max-width:460px; width:100%; padding:clamp(22px,4vw,30px); box-shadow:0 30px 80px rgba(0,0,0,0.35);">
             <div style="width:52px; height:52px; border-radius:999px; background:#FFF3CD; color:#9A6B00; display:grid; place-items:center; font-size:22px; margin-bottom:14px;"><i class="fa-solid fa-circle-info"></i></div>
             <h3 style="margin:0 0 8px; font-size:20px; font-weight:800; letter-spacing:-.02em;">Ihre Rate ändert sich</h3>
-            <p style="margin:0 0 10px; font-size:14px; line-height:1.6; color:#4A4A4A;">Sie haben Sonderzahlung, Laufzeit oder Fahrleistung gegenüber dem Aktionsangebot angepasst. Die Rate lässt sich in diesem Fall nicht einfach hochrechnen – wir kalkulieren Ihr Angebot individuell.</p>
-            <p style="margin:0 0 18px; font-size:14px; line-height:1.6; color:#4A4A4A;"><strong style="color:#0D0D0D;">Ihre finale Rate erhalten Sie mit dem persönlichen Angebot per E-Mail.</strong> Bis dahin zeigen wir die Rate als „auf Anfrage“ an.</p>
+            <p style="margin:0 0 18px; font-size:14px; line-height:1.6; color:#4A4A4A;">Sie haben Sonderzahlung, Laufzeit oder Fahrleistung angepasst. Diese Rate kalkulieren wir individuell – <strong style="color:#0D0D0D;">Ihr finales Angebot erhalten Sie per E-Mail.</strong></p>
             <div style="display:flex; flex-direction:column; gap:10px;">
               <button type="button" onClick="{{ closeDevPop }}" class="sk-primary" style="padding:14px;"><i class="fa-solid fa-check"></i> Verstanden – Angebot anfragen</button>
               <button type="button" onClick="{{ resetDev }}" style="font-family:inherit; cursor:pointer; background:#fff; color:#0D0D0D; border:1px solid #D9D9D9; border-radius:11px; padding:13px; font-weight:700; font-size:14px;">Zurück zum Aktionsangebot</button>
@@ -209,7 +208,7 @@ select.sk-field { -webkit-appearance:none; appearance:none; background:#fff url(
           <div class="sk-grid2" style="margin-bottom:14px;">
             <div>
               <span class="sk-label">Laufzeit *</span>
-              <select value="{{ laufzeit }}" onChange="{{ onLaufzeit }}" class="sk-field"><option value="24">24 Monate · 179 € mtl.</option><option value="36">36 Monate · 199 € mtl.</option><option value="48">48 Monate · 219 € mtl.</option></select>
+              <select value="{{ laufzeit }}" onChange="{{ onLaufzeit }}" class="sk-field"><option value="24">24 Monate · Aktionsangebot</option><option value="36">36 Monate</option><option value="48">48 Monate</option></select>
             </div>
             <div style="display:flex; gap:10px; align-items:center; background:#FFF8DB; border:1px solid #F3E29A; border-radius:9px; padding:10px 12px; margin-top:22px;"><i class="fa-solid fa-gas-pump" style="color:#9A7B00; font-size:18px;"></i><div style="font-size:13px; line-height:1.4;"><strong>Tankgutschein 500 €</strong> inklusive · <strong>sofort verfügbar</strong></div></div>
           </div>
@@ -379,10 +378,10 @@ class Component extends DCLogic {
 
   rateDeviates() {
     const DEF_ANZ = 2000, DEF_LZ = 24, DEF_KM = 10000; const s = this.state;
-    return Number(s.anzahlung) !== DEF_ANZ || Number(s.km) !== DEF_KM;  // Laufzeit 24/36/48 hat feste Raten
+    return Number(s.anzahlung) !== DEF_ANZ || Number(s.km) !== DEF_KM || Number(s.laufzeit) !== DEF_LZ;
   }
   resetDeviation() {
-    const DEF_ANZ = 2000, DEF_LZ = 24; this.setState({ anzahlung: DEF_ANZ, km: 10000, devDismissed: false });
+    const DEF_ANZ = 2000, DEF_LZ = 24; this.setState({ anzahlung: DEF_ANZ, km: 10000, laufzeit: DEF_LZ, devDismissed: false });
   }
 
   colorImg() { return '../img/octavia-hero.webp'; }
